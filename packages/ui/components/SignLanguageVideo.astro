@@ -1,0 +1,32 @@
+---
+interface Props {
+  video: string;
+  /** Says what the video is about. */
+  title: string;
+  openLabel: string;
+  downloadLabel: string;
+  /** A .vtt file with the captions. */
+  captions?: string;
+  captionsLabel?: string;
+}
+
+const { video, title, openLabel, downloadLabel, captions, captionsLabel } =
+  Astro.props;
+---
+
+<details class="max-w-160 rounded-sm border border-border bg-surface">
+  <summary class="px-4 py-3 font-bold text-primary">{openLabel}</summary>
+  <video
+    class="w-full"
+    src={video}
+    aria-label={title}
+    controls
+    playsinline
+    preload="none"
+  >
+    {captions && (
+      <track kind="captions" src={captions} label={captionsLabel} default />
+    )}
+    <a href={video}>{downloadLabel}</a>
+  </video>
+</details>

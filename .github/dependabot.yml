@@ -8,13 +8,13 @@ updates:
       time: "06:00"
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
+    ignore:
+      # @astrojs/check does not work with TypeScript 7 yet. Remove this when it does.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
-      storybook:
-        patterns: ["storybook", "@storybook/*"]
       astro:
         patterns: ["astro", "@astrojs/*"]
-      testing:
-        patterns: ["vitest", "@vitest/*", "playwright"]
       other:
         patterns: ["*"]
         update-types: ["minor", "patch"]

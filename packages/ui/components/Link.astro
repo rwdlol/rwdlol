@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** You can also write this between the tags. */
+  label?: string;
+  href: string;
+  newTab?: boolean;
+  newTabLabel?: string;
+}
+
+const { label, href, newTab = false, newTabLabel } = Astro.props;
+---
+
+<a
+  class="text-primary underline underline-offset-3 hover:decoration-3"
+  href={href}
+  target={newTab ? "_blank" : undefined}
+  rel={newTab ? "noopener" : undefined}
+>
+  <slot>{label}</slot>
+  {newTab && (
+    <>
+      <span class="sr-only">{newTabLabel}</span>
+      <span class="inline-block rtl:-scale-x-100" aria-hidden="true">
+        ↗
+      </span>
+    </>
+  )}
+</a>

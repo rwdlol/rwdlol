@@ -1,0 +1,27 @@
+---
+import { Card, Section } from "@rwdlol/ui";
+import BookLayout from "../BookLayout.astro";
+import { components, groups } from "../components";
+---
+
+<BookLayout
+  title="All components"
+  text="Choose a component. You see how it looks, which settings it has and how to use it."
+>
+  {groups.map((group) => (
+    <Section title={group.charAt(0).toUpperCase() + group.slice(1)}>
+      <div class="grid gap-4 tablet:grid-cols-2">
+        {components
+          .filter((component) => component.group === group)
+          .map(({ name, description }) => (
+            <Card
+              title={name}
+              text={description}
+              href={`/book/${name}/`}
+              linkLabel={`Open ${name}`}
+            />
+          ))}
+      </div>
+    </Section>
+  ))}
+</BookLayout>

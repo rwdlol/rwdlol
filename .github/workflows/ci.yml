@@ -5,7 +5,7 @@ on:
   workflow_call:
     inputs:
       upload-pages:
-        description: Upload the Storybook build for GitHub Pages
+        description: Upload the website build for GitHub Pages
         type: boolean
         default: false
 
@@ -14,11 +14,12 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push to a pull request replaces the old check. Checks on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
-    name: Typecheck & unit tests
+    name: Typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,29 +32,10 @@ jobs:
 
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run test:unit
-
-  storybook-tests:
-    name: Storybook tests (interaction + a11y)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - run: npm ci
-
-      - run: npx playwright install --with-deps chromium
-
-      - run: npm run test:storybook
 
   build:
     name: Build
-    needs: [quality, storybook-tests]
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -66,7 +48,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Build website + Storybook
+      - name: Build website
         run: npm run build
 
       - name: Upload preview

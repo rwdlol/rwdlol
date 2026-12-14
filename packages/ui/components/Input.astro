@@ -1,0 +1,72 @@
+---
+interface Props {
+  /** The name of the value that is sent to your API. */
+  name: string;
+  label: string;
+  /** Only needed when two fields on a page have the same name. */
+  id?: string;
+  type?: "text" | "email" | "tel" | "url" | "number" | "date";
+  hint?: string;
+  /** Shown by the form when the field is filled in wrong. */
+  errorMessage?: string;
+  required?: boolean;
+  minLength?: number;
+  autocomplete?: "name" | "email" | "tel";
+  /** Makes a big text box instead of one line. */
+  bigBox?: boolean;
+}
+
+const {
+  name,
+  label,
+  id = name,
+  type = "text",
+  hint,
+  errorMessage,
+  required = false,
+  minLength,
+  autocomplete,
+  bigBox,
+} = Astro.props;
+
+/* These are written from left to right in every language. */
+const isLeftToRight = type === "email" || type === "tel" || type === "url";
+
+const shared = {
+  id,
+  name,
+  required,
+  class:
+    "w-full rounded-sm border border-text-hint bg-surface px-3 py-2 aria-invalid:border-error",
+  dir: isLeftToRight ? "ltr" : "auto",
+  "aria-describedby": `${id}-hint ${id}-error`,
+  ...(minLength !== undefined && { minlength: minLength }),
+  ...(autocomplete !== undefined && { autocomplete }),
+} as const;
+---
+
+<div class="flex max-w-120 flex-col gap-1">
+  <label class="font-bold" for={id}>
+    {label}
+    {required && (
+      <span class="text-error" aria-hidden="true">
+        *
+      </span>
+    )}
+  </label>
+
+  <p class="text-text-hint" id={`${id}-hint`}>
+    {hint}
+  </p>
+  <p
+    class="font-bold text-error"
+    id={`${id}-error`}
+    data-message={errorMessage}
+  ></p>
+
+  {bigBox ? (
+    <textarea {...shared} rows="5" />
+  ) : (
+    <input {...shared} type={type} />
+  )}
+</div>

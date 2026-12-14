@@ -1,0 +1,54 @@
+---
+/** A start page for an app: a welcome, what it can do and common questions. */
+import type { ComponentProps } from "astro/types";
+import Accordion from "../../components/Accordion.astro";
+import Footer from "../../sections/Footer.astro";
+import Header from "../../sections/Header.astro";
+import Hero from "../../sections/Hero.astro";
+import Section from "../../sections/Section.astro";
+import Page from "../Page.astro";
+
+interface Props {
+  page: ComponentProps<typeof Page>;
+  header: ComponentProps<typeof Header>;
+  hero: ComponentProps<typeof Hero>;
+  featuresTitle: string;
+  features: { title: string; text: string }[];
+  questionsTitle: string;
+  questions: ComponentProps<typeof Accordion>;
+  footer: ComponentProps<typeof Footer>;
+}
+
+const {
+  page,
+  header,
+  hero,
+  featuresTitle,
+  features,
+  questionsTitle,
+  questions,
+  footer,
+} = Astro.props;
+---
+
+<Page {...page}>
+  <Header slot="header" {...header} />
+  <Hero slot="hero" {...hero} />
+
+  <Section title={featuresTitle}>
+    <ul class="grid gap-6 tablet:grid-cols-2">
+      {features.map((feature) => (
+        <li class="border-s-4 border-primary ps-4">
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title={questionsTitle}>
+    <Accordion {...questions} />
+  </Section>
+
+  <Footer slot="footer" {...footer} />
+</Page>

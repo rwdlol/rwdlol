@@ -1,0 +1,30 @@
+---
+/** A few choices side by side. One is chosen. They are real radio buttons. */
+interface Props {
+  /** Screen readers say this before the choices. */
+  label: string;
+  name: string;
+  options: { label: string; value: string }[];
+  selected: string;
+}
+
+const { label, name, options, selected } = Astro.props;
+---
+
+<fieldset class="flex rounded-sm bg-muted p-0.5 disabled:opacity-50">
+  <legend class="sr-only">{label}</legend>
+  {options.map((option) => (
+    <label class="cursor-pointer">
+      <input
+        class="peer sr-only"
+        type="radio"
+        name={name}
+        value={option.value}
+        checked={option.value === selected}
+      />
+      <span class="block rounded-sm px-3 py-1 whitespace-nowrap text-text-hint peer-checked:bg-surface peer-checked:font-bold peer-checked:text-headline peer-checked:shadow-sm peer-focus-visible:outline-3 peer-focus-visible:outline-primary forced-colors:peer-checked:underline">
+        {option.label}
+      </span>
+    </label>
+  ))}
+</fieldset>

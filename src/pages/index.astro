@@ -1,5 +1,4 @@
 ---
-import BadgeBoard from "@components/archive/BadgeBoard.astro";
 ---
 
 <!doctype html>
@@ -12,7 +11,11 @@ import BadgeBoard from "@components/archive/BadgeBoard.astro";
       name="description"
       content="Rawand Khalid, full-stack web developer. I build, deploy, and maintain web apps, from frontend and backend to databases, cloud, and servers."
     />
-    <script defer src="https://analytics.rawandev.top/script.js" data-website-id="6cb1c431-53a9-4888-9a37-c65b11eb2de0"></script>
+    <script
+      defer
+      src="https://analytics.rawandev.top/script.js"
+      data-website-id="6cb1c431-53a9-4888-9a37-c65b11eb2de0"
+    ></script>
   </head>
   <body>
     <main>
@@ -72,21 +75,12 @@ import BadgeBoard from "@components/archive/BadgeBoard.astro";
             <strong>Spoken</strong> Kurdish, Arabic, German, English
           </li>
         </ul>
-        <!-- <BadgeBoard /> -->
       </section>
     </main>
   </body>
 </html>
 
 <style is:global>
-  @font-face {
-    font-display: swap;
-    font-family: "Ubuntu";
-    font-style: normal;
-    font-weight: 400;
-    src: url("../fonts/ubuntu-v21-latin-regular.woff2") format("woff2");
-  }
-
   * {
     font-weight: 400;
   }
@@ -100,7 +94,7 @@ import BadgeBoard from "@components/archive/BadgeBoard.astro";
     margin: 0 auto;
     padding: 10px;
     line-height: 1.6;
-    font-family: "Ubuntu", sans-serif;
+    font-family: "Courier New", Courier, monospace;
     background: light-dark(#fff, #121212);
     color: light-dark(#1a1a1a, #e6e6e6);
 

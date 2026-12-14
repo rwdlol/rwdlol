@@ -1,0 +1,53 @@
+---
+interface Props {
+  /** You can also write this between the tags. */
+  label?: string;
+  href?: string;
+  color?: "blue" | "white" | "red" | "tab";
+  size?: "small" | "normal";
+  type?: "button" | "submit";
+  value?: string;
+  pressed?: boolean;
+}
+
+const {
+  label,
+  href,
+  color = "blue",
+  size = "normal",
+  type = "button",
+  value,
+  pressed,
+} = Astro.props;
+
+const colors = {
+  blue: "rounded-sm border border-primary bg-primary text-white hover:bg-primary-hover",
+  white: "rounded-sm border border-primary bg-surface text-primary hover:bg-primary-light aria-pressed:bg-primary aria-pressed:text-white",
+  red: "rounded-sm border border-error bg-error text-white hover:brightness-90",
+  tab: "border-b-2 border-transparent text-text-hint hover:text-headline aria-pressed:border-primary aria-pressed:text-headline",
+};
+
+const sizes = {
+  small: "px-3 py-1",
+  normal: "px-4 py-2",
+};
+
+const classes = [
+  "inline-block font-bold",
+  colors[color],
+  sizes[size],
+];
+
+/* A button with a link is an <a>, without a link it is a <button>. */
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  class:list={classes}
+  href={href}
+  type={href ? undefined : type}
+  value={value}
+  aria-pressed={pressed}
+>
+  <slot>{label}</slot>
+</Tag>

@@ -1,0 +1,20 @@
+---
+import Button from "../components/Button.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  buttonLabel: string;
+  buttonHref: string;
+}
+
+const { title, text, buttonLabel, buttonHref } = Astro.props;
+---
+
+<section class="bg-primary-light py-12">
+  <div class="mx-auto flex w-full max-w-256 flex-col items-start gap-4 px-5">
+    <h1 class="max-w-150">{title}</h1>
+    <p class="max-w-120">{text}</p>
+    <Button label={buttonLabel} href={buttonHref} />
+  </div>
+</section>

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import rwdlolUi from "@rwdlol/ui/integration";
+import tailwindcss from "@tailwindcss/vite";
+import rwdlolBook from "@rwdlol/book";
 
 export default defineConfig({
   site: "https://www.rwd.lol",
@@ -12,5 +13,8 @@ export default defineConfig({
   build: {
     inlineStylesheets: "always",
   },
-  integrations: [rwdlolUi()],
+  integrations: [rwdlolBook()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

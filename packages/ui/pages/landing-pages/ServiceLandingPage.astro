@@ -1,0 +1,46 @@
+---
+/** A start page for one service: how it works and a form to apply. */
+import type { ComponentProps } from "astro/types";
+import Footer from "../../sections/Footer.astro";
+import Form from "../../sections/Form.astro";
+import Header from "../../sections/Header.astro";
+import Hero from "../../sections/Hero.astro";
+import Section from "../../sections/Section.astro";
+import Page from "../Page.astro";
+
+interface Props {
+  page: ComponentProps<typeof Page>;
+  header: ComponentProps<typeof Header>;
+  hero: ComponentProps<typeof Hero>;
+  stepsTitle: string;
+  steps: { title: string; text: string }[];
+  formTitle: string;
+  form: ComponentProps<typeof Form>;
+  footer: ComponentProps<typeof Footer>;
+}
+
+const { page, header, hero, stepsTitle, steps, formTitle, form, footer } =
+  Astro.props;
+---
+
+<Page {...page}>
+  <Header slot="header" {...header} />
+  <Hero slot="hero" {...hero} />
+
+  <Section title={stepsTitle}>
+    <ol class="flex list-decimal flex-col gap-4 ps-6">
+      {steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section title={formTitle}>
+    <Form {...form} />
+  </Section>
+
+  <Footer slot="footer" {...footer} />
+</Page>

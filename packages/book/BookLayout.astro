@@ -1,0 +1,74 @@
+---
+import { Footer, Page, PageTitle, SideNav } from "@rwdlol/ui";
+import { version } from "../ui/package.json";
+import type { ComponentProps } from "astro/types";
+import { components, groups, toWords, type BookComponent } from "./components";
+import "/src/styles/global.css";
+
+interface Props {
+  title: string;
+  category?: string;
+  text: string;
+}
+
+const { title, category = "Component book", text } = Astro.props;
+
+type Tab = ComponentProps<typeof SideNav>["groups"][number];
+
+/* One tab: first its own components, then one tab for each folder inside. */
+function makeTab(title: string, inside: BookComponent[], depth: number): Tab {
+  const links = inside
+    .filter((component) => component.folders.length === depth)
+    .map(({ name, label }) => ({ label, href: `/book/${name}/` }));
+  const folders = new Set(
+    inside.flatMap((component) => component.folders.slice(depth, depth + 1)),
+  );
+  const tabs = [...folders].map((folder) =>
+    makeTab(
+      toWords(folder),
+      inside.filter((component) => component.folders[depth] === folder),
+      depth + 1,
+    ),
+  );
+
+  return { title, links: [...links, ...tabs] };
+}
+
+const menu = groups.map((group) =>
+  makeTab(
+    toWords(group),
+    components.filter((component) => component.group === group),
+    0,
+  ),
+);
+---
+
+<Page
+  lang="en"
+  direction="ltr"
+  title={`${title} – Component book`}
+  description={text}
+  skipToContentLabel="Skip to content"
+  backToTopLabel="Back to top"
+>
+  <SideNav
+    slot="nav"
+    title="Component book"
+    subtitle={`Version ${version}`}
+    homeHref="/book/"
+    groups={menu}
+    menuLabel="Menu"
+    navigationLabel="Components"
+  />
+
+  <PageTitle title={title} category={category} text={text} />
+  <slot />
+
+  <Footer
+    slot="footer"
+    links={[{ label: "All components", href: "/book/" }]}
+    copyright={`@rwdlol/ui ${version}`}
+    navigationLabel="Footer"
+    narrow
+  />
+</Page>

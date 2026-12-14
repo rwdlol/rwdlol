@@ -1,11 +1,11 @@
 {
   "name": "@rwdlol/ui",
   "version": "2.0.5",
-  "description": "Custom Astro Components",
+  "description": "Accessible, multilingual Astro components built with Tailwind CSS v4",
   "type": "module",
   "license": "MIT",
   "author": "Rawand <npm@rwd.lol>",
-  "homepage": "https://www.rwd.lol/storybook/",
+  "homepage": "https://www.rwd.lol/book/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rwdlol/rwdlol.git",
@@ -13,38 +13,30 @@
   },
   "bugs": "https://github.com/rwdlol/rwdlol/issues",
   "keywords": [
-    "astro"
+    "astro",
+    "tailwindcss",
+    "accessibility",
+    "i18n",
+    "rtl"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./html": "./src/html.ts",
-    "./integration": {
-      "types": "./src/integration.d.ts",
-      "default": "./src/integration.js"
-    },
-    "./styles.css": "./src/styles.css",
+    ".": "./index.ts",
     "./package.json": "./package.json"
   },
   "files": [
-    "src",
-    "!src/**/*.stories.ts",
-    "!src/**/*.test.ts",
-    "!src/**/*.example.ts",
-    "README.md",
-    "LICENSE"
-  ],
-  "sideEffects": [
-    "**/*.css"
+    "components",
+    "mockups",
+    "parts",
+    "sections",
+    "pages",
+    "index.ts",
+    "README.md"
   ],
   "peerDependencies": {
-    "astro": "latest"
+    "astro": "^7.0.0",
+    "tailwindcss": "^4.0.0"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "dependencies": {
-    "postcss": "latest",
-    "vite": "latest",
-    "vitest": "latest"
   }
 }

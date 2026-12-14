@@ -1,0 +1,80 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Alert } from "@rwdlol/ui";
+import { components, type BookComponent } from "../components";
+import "/src/styles/global.css";
+
+/* Astro makes one preview for each component. */
+export const getStaticPaths = (() => {
+  return components.map((component) => ({
+    params: { name: component.name },
+    props: { component },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  component: BookComponent;
+}
+
+const { component } = Astro.props;
+const { Component, examples, name } = component;
+
+/* A page layout already is a whole page, so it needs nothing around it. */
+const isWholePage = component.group === "pages";
+
+/* These stretch from edge to edge, so they get no space around them. */
+const isEdgeToEdge = ["Header", "Hero", "Footer", "SideNav"].includes(name);
+---
+
+{isWholePage && (
+  <Component {...examples[0]}>
+    <p slot="header" class="border-b border-border p-4">
+      header slot
+    </p>
+    <p slot="hero" class="bg-primary-light p-4">
+      hero slot
+    </p>
+    <p class="border border-border p-4">middle part</p>
+    <p slot="sidebar" class="border border-border p-4">
+      sidebar slot
+    </p>
+    <p slot="footer" class="border-t border-border p-4">
+      footer slot
+    </p>
+  </Component>
+)}
+
+{!isWholePage && (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{name} preview</title>
+    </head>
+    <body class:list={["gap-4", !isEdgeToEdge && "p-6"]}>
+      {examples.length === 0 && (
+        <Alert
+          type="warning"
+          title="No example yet"
+          message={`Add values for ${name} in packages/book/examples.ts.`}
+        />
+      )}
+      {examples.map(({ slotText, ...settings }) => (
+        <div>
+          {slotText ? (
+            <Component {...settings}>{slotText}</Component>
+          ) : (
+            <Component {...settings} />
+          )}
+        </div>
+      ))}
+    </body>
+  </html>
+)}
+
+<style is:global>
+  /* The frame is already small. Do not keep room for a scrollbar. */
+  html {
+    scrollbar-gutter: auto;
+  }
+</style>
