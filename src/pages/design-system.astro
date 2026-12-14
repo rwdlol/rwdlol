@@ -3,11 +3,11 @@ import {
   Accordion,
   Alert,
   Card,
+  Default,
   Footer,
   Form,
   Header,
   Hero,
-  Page,
   SignLanguageVideo,
 } from "@rwdlol/ui";
 import type { ComponentProps } from "astro/types";
@@ -73,13 +73,12 @@ const contactFields: ComponentProps<typeof Form>["fields"] = [
 ];
 ---
 
-<Page
+<Default
   lang="en"
-  direction="ltr"
+  dir="ltr"
   title="Online services for residents"
   description="Apply for permits, book appointments and contact the administration in one place."
-  skipToContentLabel="Skip to content"
-  backToTopLabel="Back to top"
+  robots="index, follow"
 >
   <div slot="header">
     <Header
@@ -100,56 +99,58 @@ const contactFields: ComponentProps<typeof Form>["fields"] = [
     />
   </div>
 
-  <Alert
-    title="This is a demonstration"
-    message="The content on this page is fictional."
-  />
-
-  <SignLanguageVideo
-    video="/videos/sign-language-demo.mp4"
-    title="This page explained in sign language"
-    openLabel="Watch in sign language"
-    downloadLabel="Your browser cannot play this video."
-  />
-
-  <section class="flex flex-col gap-4" id="services">
-    <h2>Services</h2>
-    <div class="grid gap-6 tablet:grid-cols-2">
-      <Card
-        title="Parking permit"
-        text="Residents can apply for a parking permit online."
-        href="#contact"
-        linkLabel="Read more"
-      />
-      <Card
-        title="Register an address"
-        text="Book an appointment to register your new address."
-        href="#contact"
-        linkLabel="Read more"
-      />
-    </div>
-  </section>
-
-  <section class="flex flex-col gap-4">
-    <h2>Frequently asked questions</h2>
-    <Accordion name="questions" items={questions} />
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <Form
-      name="contact"
-      action="/api/contact"
-      fields={contactFields}
-      submitLabel="Send message"
-      errorTitle="There is a problem"
-      errorMessage="Please correct the marked fields."
-      successTitle="Message sent"
-      successMessage="Thank you. We will reply by email."
-      failureTitle="Message not sent"
-      failureMessage="Please try again later."
+  <div class="flex flex-col gap-12" slot="main-content">
+    <Alert
+      title="This is a demonstration"
+      message="The content on this page is fictional."
     />
-  </section>
+
+    <SignLanguageVideo
+      video="/videos/sign-language-demo.mp4"
+      title="This page explained in sign language"
+      openLabel="Watch in sign language"
+      downloadLabel="Your browser cannot play this video."
+    />
+
+    <section class="flex flex-col gap-4" id="services">
+      <h2>Services</h2>
+      <div class="grid gap-6 tablet:grid-cols-2">
+        <Card
+          title="Parking permit"
+          text="Residents can apply for a parking permit online."
+          href="#contact"
+          linkLabel="Read more"
+        />
+        <Card
+          title="Register an address"
+          text="Book an appointment to register your new address."
+          href="#contact"
+          linkLabel="Read more"
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2>Frequently asked questions</h2>
+      <Accordion name="questions" items={questions} />
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <Form
+        name="contact"
+        action="/api/contact"
+        fields={contactFields}
+        submitLabel="Send message"
+        errorTitle="There is a problem"
+        errorMessage="Please correct the marked fields."
+        successTitle="Message sent"
+        successMessage="Thank you. We will reply by email."
+        failureTitle="Message not sent"
+        failureMessage="Please try again later."
+      />
+    </section>
+  </div>
 
   <div slot="footer">
     <Footer
@@ -158,4 +159,4 @@ const contactFields: ComponentProps<typeof Form>["fields"] = [
       navigationLabel="Footer navigation"
     />
   </div>
-</Page>
+</Default>

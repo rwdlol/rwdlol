@@ -6,10 +6,10 @@ import Footer from "../../sections/Footer.astro";
 import Header from "../../sections/Header.astro";
 import Hero from "../../sections/Hero.astro";
 import Section from "../../sections/Section.astro";
-import Page from "../Page.astro";
+import Default from "../Default.astro";
 
 interface Props {
-  page: ComponentProps<typeof Page>;
+  page: ComponentProps<typeof Default>;
   header: ComponentProps<typeof Header>;
   hero: ComponentProps<typeof Hero>;
   featuresTitle: string;
@@ -31,24 +31,26 @@ const {
 } = Astro.props;
 ---
 
-<Page {...page}>
+<Default {...page}>
   <Header slot="header" {...header} />
   <Hero slot="hero" {...hero} />
 
-  <Section title={featuresTitle}>
-    <ul class="grid gap-6 tablet:grid-cols-2">
-      {features.map((feature) => (
-        <li class="border-s-4 border-primary ps-4">
-          <h3>{feature.title}</h3>
-          <p>{feature.text}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
+  <Fragment slot="main-content">
+    <Section title={featuresTitle}>
+      <ul class="grid gap-6 tablet:grid-cols-2">
+        {features.map((feature) => (
+          <li class="border-s-4 border-primary ps-4">
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
 
-  <Section title={questionsTitle}>
-    <Accordion {...questions} />
-  </Section>
+    <Section title={questionsTitle}>
+      <Accordion {...questions} />
+    </Section>
+  </Fragment>
 
   <Footer slot="footer" {...footer} />
-</Page>
+</Default>

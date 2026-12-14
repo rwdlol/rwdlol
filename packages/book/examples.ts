@@ -8,11 +8,10 @@ const landing: Pick<
 > = {
   page: {
     lang: "en",
-    direction: "ltr",
+    dir: "ltr",
     title: "Example",
     description: "An example landing page.",
-    skipToContentLabel: "Skip to content",
-    backToTopLabel: "Back to top",
+    robots: "noindex, nofollow",
   },
   header: {
     siteName: "Example",
@@ -192,14 +191,13 @@ export const examples: Examples = {
       buttonHref: "#top",
     },
   ],
-  Page: [
+  Default: [
     {
       lang: "en",
-      direction: "ltr",
+      dir: "ltr",
       title: "Example page",
       description: "How the frame of a page looks.",
-      skipToContentLabel: "Skip to content",
-      backToTopLabel: "Back to top",
+      robots: "noindex, nofollow",
     },
   ],
   Switch: [

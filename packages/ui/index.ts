@@ -21,7 +21,7 @@ export { default as Section } from "./sections/Section.astro";
 export { default as SideNav } from "./sections/SideNav.astro";
 
 /* pages */
-export { default as Page } from "./pages/Page.astro";
+export { default as Default } from "./pages/Default.astro";
 
 /* landing pages */
 export { default as AppLandingPage } from "./pages/landing-pages/AppLandingPage.astro";

@@ -1,5 +1,5 @@
 ---
-import { Footer, Page, PageTitle, SideNav } from "@rwdlol/ui";
+import { Default, Footer, PageTitle, SideNav } from "@rwdlol/ui";
 import { version } from "../ui/package.json";
 import type { ComponentProps } from "astro/types";
 import { components, groups, toWords, type BookComponent } from "./components";
@@ -43,16 +43,15 @@ const menu = groups.map((group) =>
 );
 ---
 
-<Page
+<Default
   lang="en"
-  direction="ltr"
+  dir="ltr"
   title={`${title} – Component book`}
   description={text}
-  skipToContentLabel="Skip to content"
-  backToTopLabel="Back to top"
+  robots="index, follow"
 >
   <SideNav
-    slot="nav"
+    slot="side-navigation"
     title="Component book"
     subtitle={`Version ${version}`}
     homeHref="/book/"
@@ -61,8 +60,10 @@ const menu = groups.map((group) =>
     navigationLabel="Components"
   />
 
-  <PageTitle title={title} category={category} text={text} />
-  <slot />
+  <Fragment slot="main-content">
+    <PageTitle title={title} category={category} text={text} />
+    <slot />
+  </Fragment>
 
   <Footer
     slot="footer"
@@ -71,4 +72,4 @@ const menu = groups.map((group) =>
     navigationLabel="Footer"
     narrow
   />
-</Page>
+</Default>

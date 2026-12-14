@@ -23,5 +23,5 @@ export const descriptions: { [Name in keyof typeof ui]: string } = {
   AppLandingPage: "A start page for an app.",
   CompanyLandingPage: "A start page for a company.",
   ServiceLandingPage: "A start page for one service.",
-  Page: "The frame around every page.",
+  Default: "The frame around every page.",
 };

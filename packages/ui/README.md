@@ -10,7 +10,7 @@ The package has no texts and no translations. Your website gives every text to t
 packages/ui/
   components/   small parts: Button, Input, Card, ...
   sections/     big parts of a page: Header, Hero, Footer, Form
-  pages/        page layouts: Page
+  pages/        page layouts: Default
   index.ts      the list of everything
 ```
 
@@ -158,7 +158,7 @@ Tailwind and the styles belong to your project, so you can change them.
 
 | Component         | What it is                                |
 | ----------------- | ----------------------------------------- |
-| Page              | The frame of every page                   |
+| Default           | The frame of every page                   |
 | Header            | Site name and menu                        |
 | Footer            | Links and copyright at the bottom         |
 | Hero              | Big welcome area                          |

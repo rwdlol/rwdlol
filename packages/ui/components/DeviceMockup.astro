@@ -86,6 +86,11 @@ const { device } = Astro.props;
       /* A real device does not show a scrollbar, so hide it on a device. */
       const page = screen.querySelector("iframe")?.contentDocument?.documentElement;
       if (page) page.style.scrollbarWidth = isDevice(name) ? "none" : "";
+      /* A frame as tall as its page is not a screen, so give the page a screen height. */
+      page?.style.removeProperty("--screen-height");
+      if (!isDevice(name) && !fullScreenBox) {
+        page?.style.setProperty("--screen-height", `${tallest}px`);
+      }
       if (!isDevice(name)) {
         fitToPage(page);
         return;

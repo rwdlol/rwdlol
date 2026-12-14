@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+import { Default } from "@rwdlol/ui";
+---
+
+<Default lang="en" dir="ltr" title="Home" robots="index, follow" fullHero>
+  <header class="main" slot="header">
+    <div class="container mx-auto px-5 py-4">
+      <a class="logo inline-block" href="/">
+        <img alt="rwdlol logo" src="/logo.svg" width="184" height="47" />
+      </a>
+    </div>
+  </header>
+
+  <nav class="main border-y border-border" slot="navigation">
+    <div class="container mx-auto px-5 py-3">
+      <div class="navigation">
+        <ul class="flex flex-wrap gap-5">
+          <li>
+            <a href="#design">Design</a>
+          </li>
+          <li>
+            <a href="#webentwicklung">Webentwicklung</a>
+          </li>
+          <li>
+            <a href="#hosting">Hosting</a>
+          </li>
+          <li>
+            <a href="#kunden">Kunden</a>
+          </li>
+          <li>
+            <a href="#karriere">Karriere</a>
+          </li>
+          <li>
+            <a href="#agentur">Agentur</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-5 py-8" slot="hero">
+    hero
+  </div>
+
+  <section class="flex flex-col gap-4" slot="main-content">
+    <h2>content come here</h2>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi placeat ab
+      fuga quibusdam eveniet perferendis ad amet sunt quasi voluptatibus,
+      corporis vero omnis dolor veritatis. Saepe excepturi incidunt et soluta.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aut cum
+      praesentium ut, vero placeat pariatur alias facere iste recusandae ab,
+      consequatur magni voluptatem modi at architecto sit quos saepe aperiam!
+    </p>
+  </section>
+
+  <footer class="main border-t border-border" slot="footer">
+    <div class="container mx-auto px-5 py-6">
+      <section class="field-footer">footer here</section>
+    </div>
+  </footer>
+</Default>

@@ -1,0 +1,84 @@
+---
+interface Props {
+  lang: string;
+  dir: "ltr" | "rtl";
+  title: string;
+  description?: string;
+  robots: "noindex, nofollow" | "index, follow";
+  /** The hero takes the rest of the first screen. */
+  fullHero?: boolean;
+}
+
+const { lang, dir, title, description, robots, fullHero = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content={robots} />
+    <title>{title}</title>
+    <slot name="headMeta" />
+  </head>
+  <body id="top">
+    <slot name="bodyStart" />
+
+    <a
+      class="sr-only focus:not-sr-only focus:bg-primary focus:p-3 focus:text-white"
+      href="#content"
+    >
+      Skip to content
+    </a>
+
+    <div
+      class:list={[
+        "flex flex-col",
+        Astro.slots.has("hero") && fullHero && "min-h-(--screen-height,100dvh)",
+      ]}
+    >
+      {Astro.slots.has("header") && (
+        <div class="page-top">
+          <slot name="header" />
+        </div>
+      )}
+
+      <slot name="navigation" />
+
+      {Astro.slots.has("hero") && (
+        <div class="top flex flex-1 flex-col">
+          <div class="field-top flex flex-1 flex-col *:flex-1">
+            <slot name="hero" />
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="flex flex-1 flex-col laptop:flex-row">
+      <slot name="side-navigation" />
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="all flex-1">
+          <div class="inner">
+            <main id="content" tabindex="-1">
+              <div class="container mx-auto flex flex-col gap-12 px-5 py-8">
+                <slot name="main-content" />
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <a class="mx-auto my-4 underline" href="#top">
+          Back to top
+        </a>
+
+        <slot name="footer" />
+      </div>
+    </div>
+
+    <slot name="bodyEnd" />
+  </body>
+</html>

@@ -6,10 +6,10 @@ import Footer from "../../sections/Footer.astro";
 import Header from "../../sections/Header.astro";
 import Hero from "../../sections/Hero.astro";
 import Section from "../../sections/Section.astro";
-import Page from "../Page.astro";
+import Default from "../Default.astro";
 
 interface Props {
-  page: ComponentProps<typeof Page>;
+  page: ComponentProps<typeof Default>;
   header: ComponentProps<typeof Header>;
   hero: ComponentProps<typeof Hero>;
   servicesTitle: string;
@@ -20,17 +20,19 @@ interface Props {
 const { page, header, hero, servicesTitle, services, footer } = Astro.props;
 ---
 
-<Page {...page}>
+<Default {...page}>
   <Header slot="header" {...header} />
   <Hero slot="hero" {...hero} />
 
-  <Section title={servicesTitle}>
-    <div class="grid gap-4 tablet:grid-cols-2 laptop:grid-cols-3">
-      {services.map((service) => (
-        <Card {...service} />
-      ))}
-    </div>
-  </Section>
+  <Fragment slot="main-content">
+    <Section title={servicesTitle}>
+      <div class="grid gap-4 tablet:grid-cols-2 laptop:grid-cols-3">
+        {services.map((service) => (
+          <Card {...service} />
+        ))}
+      </div>
+    </Section>
+  </Fragment>
 
   <Footer slot="footer" {...footer} />
-</Page>
+</Default>
