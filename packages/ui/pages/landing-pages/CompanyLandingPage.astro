@@ -1,0 +1,36 @@
+---
+/** A start page for a company: a welcome and what the company does. */
+import type { ComponentProps } from "astro/types";
+import Card from "../../components/Card.astro";
+import Footer from "../../sections/Footer.astro";
+import Header from "../../sections/Header.astro";
+import Hero from "../../sections/Hero.astro";
+import Section from "../../sections/Section.astro";
+import Page from "../Page.astro";
+
+interface Props {
+  page: ComponentProps<typeof Page>;
+  header: ComponentProps<typeof Header>;
+  hero: ComponentProps<typeof Hero>;
+  servicesTitle: string;
+  services: ComponentProps<typeof Card>[];
+  footer: ComponentProps<typeof Footer>;
+}
+
+const { page, header, hero, servicesTitle, services, footer } = Astro.props;
+---
+
+<Page {...page}>
+  <Header slot="header" {...header} />
+  <Hero slot="hero" {...hero} />
+
+  <Section title={servicesTitle}>
+    <div class="grid gap-4 tablet:grid-cols-2 laptop:grid-cols-3">
+      {services.map((service) => (
+        <Card {...service} />
+      ))}
+    </div>
+  </Section>
+
+  <Footer slot="footer" {...footer} />
+</Page>

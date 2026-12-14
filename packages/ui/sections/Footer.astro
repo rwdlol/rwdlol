@@ -1,0 +1,32 @@
+---
+interface Props {
+  links: { label: string; href: string }[];
+  copyright: string;
+  navigationLabel: string;
+  narrow?: boolean;
+}
+
+const { links, copyright, navigationLabel, narrow = false } = Astro.props;
+---
+
+<footer class:list={["border-t border-border", !narrow && "bg-surface"]}>
+  <div
+    class:list={[
+      "mx-auto flex w-full flex-wrap justify-between gap-4 py-6",
+      narrow ? "max-w-196 px-6" : "max-w-256 px-5",
+    ]}
+  >
+    <nav aria-label={navigationLabel}>
+      <ul class="flex flex-wrap gap-4">
+        {links.map((link) => (
+          <li>
+            <a class="underline underline-offset-3" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="text-text-hint">{copyright}</p>
+  </div>
+</footer>

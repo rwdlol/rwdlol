@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  /** You can also write this between the tags. */
+  message?: string;
+  type?: "info" | "success" | "warning" | "error";
+}
+
+const { title, message, type = "info" } = Astro.props;
+
+const colors = {
+  info: "border-primary bg-primary-light",
+  success: "border-success bg-success-light",
+  warning: "border-warning bg-warning-light",
+  error: "border-error bg-error-light",
+};
+
+/* Screen readers read an "alert" at once and a "status" when they are free. */
+const isUrgent = type === "warning" || type === "error";
+---
+
+<div
+  class:list={["rounded-sm border-s-6 p-4", colors[type]]}
+  role={isUrgent ? "alert" : "status"}
+>
+  <p class="font-bold">{title}</p>
+  <p><slot>{message}</slot></p>
+</div>

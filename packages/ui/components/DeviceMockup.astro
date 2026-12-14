@@ -1,0 +1,157 @@
+---
+/**
+ * Shows a page on an iPhone, an iPad or a MacBook. "full" shows no device,
+ * and is as tall as the page in its frame.
+ * Change "data-device" with JavaScript to switch the device.
+ * Set data-zoom="real" to show the device at its real size, with scrolling.
+ */
+import Ipad from "../mockups/ipad.svg";
+import Iphone from "../mockups/iphone.svg";
+import Macbook from "../mockups/macbook.svg";
+
+interface Props {
+  device: "phone" | "tablet" | "desktop" | "full";
+}
+
+const { device } = Astro.props;
+---
+
+<div class="relative h-150 w-full overflow-hidden" data-mockup data-device={device}>
+  <!-- Devices look the same in every language, so they stay left to right. -->
+  <div class="relative size-full origin-top-left" dir="ltr" data-stage>
+    <Iphone class="absolute hidden" data-frame="phone" aria-hidden="true" />
+    <Ipad class="absolute hidden" data-frame="tablet" aria-hidden="true" />
+    <Macbook class="absolute hidden" data-frame="desktop" aria-hidden="true" />
+
+    <div class="absolute inset-0 overflow-hidden bg-surface" data-screen>
+      <slot>
+        <p class="grid size-full place-items-center">Your page</p>
+      </slot>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Sizes in pixels. They match the drawings in the "mockups" folder. */
+  const devices = {
+    phone: { width: 431, height: 884, left: 19, top: 70, screenWidth: 393, screenHeight: 798, radius: 48 },
+    tablet: { width: 884, height: 1244, left: 32, top: 56, screenWidth: 820, screenHeight: 1156, radius: 18 },
+    desktop: { width: 1700, height: 966, left: 130, top: 50, screenWidth: 1440, screenHeight: 868, radius: 10 },
+  };
+  /* How much height the box around the mockup has, without its padding. */
+  function roomIn(box: HTMLElement) {
+    const { paddingTop, paddingBottom } = getComputedStyle(box);
+    return box.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+  }
+
+  function isDevice(name: string | undefined): name is keyof typeof devices {
+    return name !== undefined && name in devices;
+  }
+
+  function setUpMockup(mockup: HTMLElement) {
+    const stage = mockup.querySelector<HTMLElement>("[data-stage]");
+    const screen = mockup.querySelector<HTMLElement>("[data-screen]");
+    const frames = mockup.querySelectorAll<SVGElement>("[data-frame]");
+    if (!stage || !screen) return;
+
+    /* Makes the box as tall as the page, so there is no second scrollbar. */
+    function fitToPage(page: HTMLElement | undefined) {
+      /* In full screen, the page fills all the room there is. */
+      if (mockup.closest(":fullscreen") && mockup.parentElement) {
+        mockup.style.height = `${roomIn(mockup.parentElement)}px`;
+        return;
+      }
+      if (!page) return;
+
+      /* Start small, then read how much room the page needs. */
+      const scrolledTo = window.scrollY;
+      mockup.style.height = "240px";
+      mockup.style.height = `${Math.max(240, page.scrollHeight)}px`;
+      window.scrollTo({ top: scrolledTo, behavior: "instant" });
+    }
+
+    function draw(stage: HTMLElement, screen: HTMLElement) {
+      const name = mockup.dataset["device"];
+      frames.forEach((frame) =>
+        frame.classList.toggle("hidden", frame.dataset["frame"] !== name),
+      );
+      stage.removeAttribute("style");
+      screen.removeAttribute("style");
+      mockup.removeAttribute("style");
+      mockup.removeAttribute("tabindex");
+      /* In full screen the device gets all the room and stands in the middle. */
+      const fullScreenBox = mockup.closest(":fullscreen") && mockup.parentElement;
+      const room = fullScreenBox ? roomIn(fullScreenBox) : undefined;
+      const tallest = room ?? 720;
+      /* A real device does not show a scrollbar, so hide it on a device. */
+      const page = screen.querySelector("iframe")?.contentDocument?.documentElement;
+      if (page) page.style.scrollbarWidth = isDevice(name) ? "none" : "";
+      if (!isDevice(name)) {
+        fitToPage(page);
+        return;
+      }
+
+      /* The device keeps its real size inside and is made smaller to fit. */
+      const size = devices[name];
+      const isRealSize = mockup.dataset["zoom"] === "real";
+      const scale = isRealSize
+        ? 1
+        : Math.min(1, mockup.clientWidth / size.width, tallest / size.height);
+      /* A device at real size keeps some space around it while you scroll. */
+      const space = isRealSize ? 24 : 0;
+      Object.assign(stage.style, {
+        width: `${size.width}px`,
+        height: `${size.height}px`,
+        transform: `scale(${scale})`,
+        marginLeft: `${Math.max(space, (mockup.clientWidth - size.width * scale) / 2)}px`,
+        marginBottom: `${space}px`,
+      });
+      Object.assign(screen.style, {
+        left: `${size.left}px`,
+        top: `${size.top}px`,
+        right: "auto",
+        bottom: "auto",
+        width: `${size.screenWidth}px`,
+        height: `${size.screenHeight}px`,
+        borderRadius: `0 0 ${size.radius}px ${size.radius}px`,
+      });
+      const shownHeight = size.height * scale;
+      mockup.style.height = `${room ?? Math.min(shownHeight + space * 2, tallest)}px`;
+      stage.style.marginTop = `${Math.max(space, ((room ?? 0) - shownHeight) / 2)}px`;
+      if (isRealSize) {
+        /* A keyboard must be able to scroll a big device. */
+        mockup.style.overflow = "auto";
+        mockup.tabIndex = 0;
+        /* Start in the middle of a wide device, not at its left edge. */
+        mockup.scrollLeft = (mockup.scrollWidth - mockup.clientWidth) / 2;
+      }
+    }
+
+    const redraw = () => draw(stage, screen);
+
+    /* Opening a question or showing an error makes the page taller. */
+    const watchPage = () => {
+      redraw();
+      const later = () => requestAnimationFrame(redraw);
+      const page = screen.querySelector("iframe")?.contentDocument;
+      page?.addEventListener("click", later);
+      page?.addEventListener("toggle", later, true);
+    };
+    screen.querySelector("iframe")?.addEventListener("load", watchPage);
+    new MutationObserver(redraw).observe(mockup, { attributeFilter: ["data-device", "data-zoom"] });
+    /* Draw after the browser has the new sizes. */
+    const redrawSoon = () => requestAnimationFrame(redraw);
+    document.addEventListener("fullscreenchange", redrawSoon);
+    window.addEventListener("resize", redrawSoon);
+
+    /* Only a new width matters, because drawing changes the height itself. */
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (mockup.clientWidth === lastWidth) return;
+      lastWidth = mockup.clientWidth;
+      redraw();
+    }).observe(mockup);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-mockup]").forEach(setUpMockup);
+</script>

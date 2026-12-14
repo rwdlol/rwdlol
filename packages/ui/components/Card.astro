@@ -1,0 +1,23 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  title: string;
+  /** You can also write this between the tags. */
+  text?: string;
+  href: string;
+  linkLabel: string;
+}
+
+const { title, text, href, linkLabel } = Astro.props;
+---
+
+<article class="flex flex-col gap-3 rounded-sm border border-t-4 border-border border-t-primary bg-surface p-6">
+  <h3>{title}</h3>
+  <p class="flex-1">
+    <slot>{text}</slot>
+  </p>
+  <div>
+    <Button label={linkLabel} href={href} color="white" size="small" />
+  </div>
+</article>

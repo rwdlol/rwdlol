@@ -1,0 +1,93 @@
+---
+/** A menu on the side. On small screens it is a bar with a button on top. */
+import SideNavTab from "../parts/SideNavTab.astro";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  homeHref: string;
+  groups: Tab[];
+  menuLabel: string;
+  navigationLabel: string;
+}
+
+/* A tab holds links, and it can hold more tabs. */
+type Tab = { title: string; links: (Link | Tab)[] };
+type Link = { label: string; href: string };
+
+const { title, subtitle, homeHref, groups, menuLabel, navigationLabel } =
+  Astro.props;
+
+/* On a page that is in no tab, the first tab is open. */
+const currentPage = Astro.url.pathname;
+const isInTab = (tab: Tab): boolean =>
+  tab.links.some((entry) =>
+    "href" in entry ? entry.href === currentPage : isInTab(entry),
+  );
+const openFirst = !groups.some(isInTab);
+---
+
+<div
+  class="bg-muted laptop:sticky laptop:top-0 laptop:h-screen laptop:w-80 laptop:shrink-0 laptop:overflow-y-auto"
+  data-side-nav
+>
+  <div class="flex flex-wrap items-center gap-4 bg-headline p-4 text-white laptop:flex-col laptop:items-start laptop:gap-1 laptop:bg-muted laptop:p-6 laptop:text-headline">
+    <!-- The button stays hidden when JavaScript is off, so the links stay visible. -->
+    <button
+      class="rounded-sm border border-white px-3 py-1 laptop:hidden"
+      aria-expanded="false"
+      hidden
+    >
+      {menuLabel}
+    </button>
+    <a class="text-h4 leading-7 font-bold" href={homeHref}>
+      {title}
+    </a>
+    <p class="text-text-hint max-laptop:hidden">{subtitle}</p>
+  </div>
+
+  <nav aria-label={navigationLabel}>
+    {groups.map((group, index) => (
+      <div class="border-b border-border">
+        <SideNavTab
+          tab={group}
+          name="side-nav"
+          level={0}
+          open={openFirst && index === 0}
+        />
+      </div>
+    ))}
+  </nav>
+</div>
+
+<script>
+  function setUpSideNav(sideNav: HTMLElement) {
+    const button = sideNav.querySelector("button");
+    const navigation = sideNav.querySelector("nav");
+    if (!button || !navigation) return;
+
+    const openMenu = (isOpen: boolean) => {
+      button.setAttribute("aria-expanded", String(isOpen));
+      /* Only small screens hide the menu. Big screens always show it. */
+      navigation.classList.toggle("max-laptop:hidden", !isOpen);
+    };
+
+    button.hidden = false;
+    openMenu(false);
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      openMenu(!isOpen);
+    });
+
+    sideNav.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      openMenu(false);
+      button.focus();
+    });
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-side-nav]")
+    .forEach(setUpSideNav);
+</script>

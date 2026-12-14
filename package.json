@@ -11,36 +11,26 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "storybook": "storybook dev -p 6006",
-    "build": "npm run build:site && npm run build:storybook",
-    "build:site": "astro build",
-    "build:storybook": "storybook build -o dist/storybook",
+    "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro sync && tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:unit": "vitest run --project unit",
-    "test:storybook": "vitest run --project storybook"
+    "typecheck": "astro check"
   },
   "dependencies": {
+    "@rwdlol/book": "*",
     "@rwdlol/ui": "*",
-    "astro": "latest"
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "latest",
-    "@storybook/addon-docs": "latest",
-    "@storybook/addon-vitest": "latest",
-    "@storybook/html-vite": "latest",
-    "@types/node": "latest",
-    "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
-    "playwright": "latest",
-    "storybook": "latest",
-    "typescript": "latest",
-    "vite": "latest",
-    "vitest": "latest"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": "0.1.5"
   }
 }

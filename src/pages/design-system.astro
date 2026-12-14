@@ -1,28 +1,161 @@
 ---
-import "@rwdlol/ui/styles.css";
-import { PageShell } from "@rwdlol/ui";
-import Header from "@components/Header.astro";
+import {
+  Accordion,
+  Alert,
+  Card,
+  Footer,
+  Form,
+  Header,
+  Hero,
+  Page,
+  SignLanguageVideo,
+} from "@rwdlol/ui";
+import type { ComponentProps } from "astro/types";
+import "../styles/global.css";
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href || null;
+const menuLinks = [
+  { label: "About us", href: "#content" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+];
+
+const footerLinks = [
+  { label: "Legal notice", href: "#top" },
+  { label: "Privacy", href: "#top" },
+  { label: "Accessibility", href: "#top" },
+];
+
+const questions = [
+  {
+    title: "How long does processing take?",
+    text: "Most applications are processed within 10 working days.",
+  },
+  {
+    title: "Which documents do I need?",
+    text: "Your identity card and proof of address.",
+  },
+];
+
+/* "name" is what your API receives. */
+const contactFields: ComponentProps<typeof Form>["fields"] = [
+  {
+    name: "name",
+    label: "Full name",
+    errorMessage: "Enter your full name",
+    autocomplete: "name",
+    required: true,
+  },
+  {
+    name: "email",
+    type: "email",
+    label: "Email address",
+    hint: "We only use your email address to reply to your message.",
+    errorMessage:
+      "Enter an email address in the correct format, like name@example.com",
+    autocomplete: "email",
+    required: true,
+  },
+  {
+    name: "subject",
+    label: "Subject",
+    errorMessage: "Enter a subject",
+    required: true,
+  },
+  {
+    name: "message",
+    label: "Your message",
+    hint: "At least 10 characters.",
+    errorMessage: "Your message must be at least 10 characters",
+    minLength: 10,
+    bigBox: true,
+    required: true,
+  },
+];
 ---
 
-<PageShell skipToContent={true}>
-  <slot slot="head">
-    <title>Testing</title>
-    <meta name="description" content="Testing page" />
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-  </slot>
+<Page
+  lang="en"
+  direction="ltr"
+  title="Online services for residents"
+  description="Apply for permits, book appointments and contact the administration in one place."
+  skipToContentLabel="Skip to content"
+  backToTopLabel="Back to top"
+>
+  <div slot="header">
+    <Header
+      siteName="rwd.lol"
+      homeHref="/design-system/"
+      links={menuLinks}
+      menuLabel="Menu"
+      navigationLabel="Main navigation"
+    />
+  </div>
 
-  <slot slot="page-top">
-    <Header />
-  </slot>
+  <div slot="hero">
+    <Hero
+      title="Online services for residents"
+      text="Apply for permits, book appointments and contact the administration in one place."
+      buttonLabel="View services"
+      buttonHref="#services"
+    />
+  </div>
 
-  <slot slot="field-main">
-    <h1>my content comes here right?</h1>
-    <p>
-      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorem,
-      provident sed quo excepturi totam amet odio voluptatem repellat dolore
-      sit. Neque at omnis voluptas, et asperiores earum quam inventore vero?
-    </p>
-  </slot>
-</PageShell>
+  <Alert
+    title="This is a demonstration"
+    message="The content on this page is fictional."
+  />
+
+  <SignLanguageVideo
+    video="/videos/sign-language-demo.mp4"
+    title="This page explained in sign language"
+    openLabel="Watch in sign language"
+    downloadLabel="Your browser cannot play this video."
+  />
+
+  <section class="flex flex-col gap-4" id="services">
+    <h2>Services</h2>
+    <div class="grid gap-6 tablet:grid-cols-2">
+      <Card
+        title="Parking permit"
+        text="Residents can apply for a parking permit online."
+        href="#contact"
+        linkLabel="Read more"
+      />
+      <Card
+        title="Register an address"
+        text="Book an appointment to register your new address."
+        href="#contact"
+        linkLabel="Read more"
+      />
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2>Frequently asked questions</h2>
+    <Accordion name="questions" items={questions} />
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <Form
+      name="contact"
+      action="/api/contact"
+      fields={contactFields}
+      submitLabel="Send message"
+      errorTitle="There is a problem"
+      errorMessage="Please correct the marked fields."
+      successTitle="Message sent"
+      successMessage="Thank you. We will reply by email."
+      failureTitle="Message not sent"
+      failureMessage="Please try again later."
+    />
+  </section>
+
+  <div slot="footer">
+    <Footer
+      links={footerLinks}
+      copyright="© 2026 rwd.lol"
+      navigationLabel="Footer navigation"
+    />
+  </div>
+</Page>

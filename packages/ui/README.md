@@ -1,96 +1,215 @@
 # @rwdlol/ui
 
-Custom Astro components.
+Accessible Astro components made with Tailwind CSS v4.
 
-## Use it
-
-```astro
----
-import { PageShell } from "@rwdlol/ui";
----
-```
-
-```js
-// astro.config.mjs: removes CSS that a page does not use
-import rwdlolUi from "@rwdlol/ui/integration";
-export default defineConfig({ integrations: [rwdlolUi()] });
-```
-
-The package has only four public files:
-
-| Import                   | File                 | What it gives you                                                     |
-| ------------------------ | -------------------- | --------------------------------------------------------------------- |
-| `@rwdlol/ui`             | `src/index.ts`       | Astro components (`<Button />`) and their types                       |
-| `@rwdlol/ui/html`        | `src/html.ts`        | HTML-string functions (`makeButtonHtml()`), for Storybook or plain JS |
-| `@rwdlol/ui/styles.css`  | `src/styles.css`     | All CSS: tokens, base styles, every component                         |
-| `@rwdlol/ui/integration` | `src/integration.js` | Astro integration that removes unused CSS                             |
+The package has no texts and no translations. Your website gives every text to the component.
 
 ## Folders
 
 ```
-src/
-  index.ts             list of Astro components
-  html.ts              list of HTML-string functions
-  styles.css           list of all CSS files
-  integration.js       the Astro integration
-  components/          one folder per component
-  helpers/             small helpers used by components
-  removeUnusedCss/     the code behind integration.js
-  styles/              tokens and base CSS
+packages/ui/
+  components/   small parts: Button, Input, Card, ...
+  sections/     big parts of a page: Header, Hero, Footer, Form
+  pages/        page layouts: Page
+  index.ts      the list of everything
 ```
 
-## One component = one folder
+The package has only the HTML of the components with Tailwind classes. It has no CSS file.
+Tailwind and the styles belong to your project, so you can change them.
 
-The old finished components are in `backup/ui/components/` (in the repo root). To bring one back, move its folder into `src/components/` and add its lines to `index.ts`, `html.ts` and `styles.css`.
+## How to use it
 
-Every file name says what it is for:
+1. Install Tailwind in your project: `npm install @rwdlol/ui tailwindcss @tailwindcss/vite`
 
-| File                | What it does                                                   |
-| ------------------- | -------------------------------------------------------------- |
-| `Button.html.ts`    | The props type and `makeButtonHtml(props)`, which returns HTML |
-| `Button.astro`      | The Astro component. It only calls `makeButtonHtml()`          |
-| `Button.css`        | The styles                                                     |
-| `Button.stories.ts` | Storybook stories and tests                                    |
-| `Button.browser.ts` | Only if the component needs JavaScript in the browser          |
-| `Button.example.ts` | Only if several stories share the same example data            |
+2. Turn it on in `astro.config.mjs`:
 
-The HTML lives in `.html.ts` so the Astro page and Storybook show exactly the same HTML.
+   ```js
+   import tailwindcss from "@tailwindcss/vite";
 
-## Add a new component
+   export default defineConfig({ vite: { plugins: [tailwindcss()] } });
+   ```
 
-Example: a `Badge`.
+3. Make `src/styles/global.css` and copy this into it. The components need these names.
+   You can change every value.
 
-1. Make the folder `src/components/Badge/`.
-2. `Badge.html.ts`: write `BadgeProps` and `makeBadgeHtml(props)`. Use `escapeHtml()` from `../../helpers/htmlHelpers.ts` for every text that comes from props.
-3. `Badge.astro`:
+   ```css
+   @import "tailwindcss" source(none);
+
+   @source "../pages";
+   @source "../../node_modules/@rwdlol/ui";
+
+   /* Colors, sizes and screen widths. Change them here. */
+   @theme {
+     --spacing: 4px;
+
+     --color-background: #fefefe;
+     --color-surface: #ffffff;
+  --color-muted: #f5f5f7;
+     --color-headline: #171717;
+     --color-text: #333333;
+     --color-text-hint: #66666b;
+     --color-border: #d9d9de;
+     --color-primary: #0061d9;
+     --color-primary-hover: #004ca8;
+     --color-primary-light: #eaf2fd;
+     --color-success: #107c10;
+     --color-success-light: #edf7ed;
+     --color-warning: #ff9500;
+     --color-warning-light: #fff5e6;
+     --color-error: #c81616;
+     --color-error-light: #fdeeee;
+
+     --font-sans:
+       system-ui, "Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, sans-serif;
+
+     --text-*: initial;
+     --text-small: 14rem;
+  --text-base: 16rem;
+     --text-h1: 36rem;
+     --text-h2: 32rem;
+     --text-h3: 24rem;
+     --text-h4: 20rem;
+  --text-lead: 18rem;
+  --text-section: 22rem;
+  --text-title: 44rem;
+
+     --radius-*: initial;
+     --radius-sm: 4px;
+
+     --container-*: initial;
+
+     --breakpoint-*: initial;
+     --breakpoint-tablet: 768px;
+     --breakpoint-laptop: 1024px;
+   }
+
+   /* How plain HTML tags look. */
+   @layer base {
+     /* This makes 1rem equal to 1px. */
+     html {
+       font-size: 6.25%;
+       scrollbar-gutter: stable;
+     }
+
+     body {
+       display: flex;
+       flex-direction: column;
+       min-height: 100vh;
+       font-family: var(--font-sans);
+       font-size: var(--text-base);
+       line-height: 1.6;
+       color: var(--color-text);
+       background-color: var(--color-background);
+     }
+
+     h1,
+     h2,
+     h3,
+     h4 {
+       font-weight: 700;
+       line-height: 1.3;
+       color: var(--color-headline);
+     }
+
+     h1 {
+       font-size: var(--text-h1);
+     }
+     h2 {
+       font-size: var(--text-h2);
+     }
+     h3 {
+       font-size: var(--text-h3);
+     }
+     h4 {
+       font-size: var(--text-h4);
+     }
+
+     /* Arabic letters need more space between lines. */
+     :lang(ar),
+     :lang(fa),
+     :lang(ckb) {
+       line-height: 1.8;
+     }
+
+     :focus-visible {
+       outline: 3px solid var(--color-primary);
+       outline-offset: 2px;
+     }
+
+     button,
+     summary {
+       cursor: pointer;
+     }
+   }
+   ```
+
+4. Import it in your page and use a component:
 
    ```astro
    ---
-   import { makeBadgeHtml, type BadgeProps } from "./Badge.html.ts";
-
-   type Props = BadgeProps;
+   import { Button } from "@rwdlol/ui";
+   import "../styles/global.css";
    ---
 
-   <Fragment set:html={makeBadgeHtml(Astro.props)} />
+   <Button label="Send" />
    ```
 
-4. `Badge.css`: styles with class names like `.badge`, `.badge__icon`, `.badge--big`.
-5. `Badge.stories.ts`: copy one from another component.
-6. Add one line to each list:
-   - `src/index.ts`: `export { default as Badge } from "./components/Badge/Badge.astro";` and `export type { BadgeProps } from "./components/Badge/Badge.html.ts";`
-   - `src/html.ts`: `export { makeBadgeHtml, type BadgeProps } from "./components/Badge/Badge.html.ts";`
-   - `src/styles.css`: `@import "./components/Badge/Badge.css";`
+## Components
 
-Inside the package, always import with a relative path (`./`, `../`), never with `@rwdlol/ui/...`.
+| Component         | What it is                                |
+| ----------------- | ----------------------------------------- |
+| Page              | The frame of every page                   |
+| Header            | Site name and menu                        |
+| Footer            | Links and copyright at the bottom         |
+| Hero              | Big welcome area                          |
+| Card              | A box with a title, text and a link       |
+| Accordion         | Questions that open and close             |
+| Alert             | A colored message                         |
+| Button            | A button, or a link that looks like one   |
+| Link              | A text link                               |
+| Input             | One field of a form                       |
+| Form              | A form that sends its data to your API    |
+| LanguageSwitcher  | Links to the same page in other languages |
+| SignLanguageVideo | A video in sign language                  |
+| Switch            | A setting you turn on or off              |
+| PageTitle         | The big title at the start of a page      |
+| Section           | One part of a page with its heading       |
+| SideNav           | A menu on the side                        |
+| SegmentedControl  | A few choices side by side                |
+| DeviceMockup      | A page shown on iPhone, iPad or MacBook   |
+| CompanyLandingPage | A start page for a company              |
+| AppLandingPage     | A start page for an app                 |
+| ServiceLandingPage | A start page for one service            |
 
-## Breakpoints
+## Rules
 
-| Name    | Min-Width |
-| ------- | --------- |
-| pocket  | 320px     |
-| mobile  | 480px     |
-| tablet  | 768px     |
-| laptop  | 1024px    |
-| desktop | 1280px    |
-| wide    | 1600px    |
-|         | 1920px    |
+- Write `rem` only for font sizes. Use `px` for everything else (`p-4` is 16px).
+- For left and right, use `ms-`, `me-`, `ps-`, `pe-` and `border-s-`. Then Arabic and Kurdish pages look right.
+
+## Send a form to your API
+
+```astro
+<Form
+  name="contact"
+  action="https://example.com/api/contact"
+  fields={[{ name: "email", type: "email", label: "Email", errorMessage: "Enter your email", required: true }]}
+  submitLabel="Send"
+  errorTitle="There is a problem"
+  errorMessage="Please correct the marked fields."
+  successTitle="Sent"
+  successMessage="Thank you."
+  failureTitle="Not sent"
+  failureMessage="Please try again later."
+/>
+```
+
+Your API gets a `POST` request with JSON like `{ "email": "name@example.com" }`.
+Answer with status 200 and the form shows the success message.
+
+- The API must check the data again. Checks in the browser can be skipped by anyone.
+- If the API is on another domain, it must allow your website (CORS).
+- Never put a secret key in `action`, because everyone can read it.
+
+## Component book
+
+The package [`@rwdlol/book`](../book/README.md) shows every component, its settings (types) and an example.

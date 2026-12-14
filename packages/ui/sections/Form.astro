@@ -1,0 +1,127 @@
+---
+import type { ComponentProps } from "astro/types";
+import Alert from "../components/Alert.astro";
+import Button from "../components/Button.astro";
+import Input from "../components/Input.astro";
+
+interface Props {
+  /** A short name, different for every form on a page. */
+  name: string;
+  /** The address of your API. The data is sent there as JSON with POST. */
+  action: string;
+  /** Each field has the same settings as the Input component. */
+  fields: ComponentProps<typeof Input>[];
+  submitLabel: string;
+  /** Shown when fields are filled in wrong. */
+  errorTitle: string;
+  errorMessage: string;
+  /** Shown when your API answers with "OK". */
+  successTitle: string;
+  successMessage: string;
+  /** Shown when the data could not be sent. */
+  failureTitle: string;
+  failureMessage: string;
+}
+
+const props = Astro.props;
+---
+
+<div data-form>
+  <div data-result="wrong" tabindex="-1" hidden>
+    <Alert type="error" title={props.errorTitle} message={props.errorMessage} />
+  </div>
+  <div data-result="sent" tabindex="-1" hidden>
+    <Alert
+      type="success"
+      title={props.successTitle}
+      message={props.successMessage}
+    />
+  </div>
+  <div data-result="failed" tabindex="-1" hidden>
+    <Alert
+      type="error"
+      title={props.failureTitle}
+      message={props.failureMessage}
+    />
+  </div>
+
+  <form class="mt-6 flex flex-col gap-6" method="post" action={props.action}>
+    {props.fields.map((field) => (
+      <Input {...field} id={`${props.name}-${field.name}`} />
+    ))}
+    <div>
+      <Button type="submit" label={props.submitLabel} />
+    </div>
+  </form>
+</div>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  type Result = "wrong" | "sent" | "failed";
+
+  function showFieldError(field: Field) {
+    const errorText = document.getElementById(`${field.id}-error`);
+    if (!errorText) return;
+
+    const isCorrect = field.checkValidity();
+    errorText.textContent = isCorrect
+      ? ""
+      : (errorText.dataset["message"] ?? "");
+    field.setAttribute("aria-invalid", String(!isCorrect));
+  }
+
+  function showResult(box: Element, result: Result) {
+    for (const message of box.querySelectorAll<HTMLElement>("[data-result]")) {
+      message.hidden = message.dataset["result"] !== result;
+      if (!message.hidden) message.focus();
+    }
+  }
+
+  /* Sends { "fieldName": "what the person wrote" } to your API. */
+  async function sendData(form: HTMLFormElement) {
+    const data = Object.fromEntries(new FormData(form));
+
+    try {
+      const answer = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      return answer.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function checkAndSend(box: Element, form: HTMLFormElement) {
+    for (const field of form.querySelectorAll<Field>("input, textarea")) {
+      field.value = field.value.trim();
+      showFieldError(field);
+    }
+
+    if (!form.checkValidity()) {
+      showResult(box, "wrong");
+      return;
+    }
+
+    const button = form.querySelector("button");
+    if (button) button.disabled = true;
+    const wasSent = await sendData(form);
+    if (button) button.disabled = false;
+
+    if (wasSent) form.reset();
+    showResult(box, wasSent ? "sent" : "failed");
+  }
+
+  for (const box of document.querySelectorAll("[data-form]")) {
+    const form = box.querySelector("form");
+    if (!form) continue;
+
+    /* We show our own error texts, so the browser should not show its own. */
+    form.noValidate = true;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      checkAndSend(box, form);
+    });
+  }
+</script>

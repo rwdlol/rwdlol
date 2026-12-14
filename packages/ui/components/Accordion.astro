@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: string;
+  items: Items[];
+}
+
+type Items = {
+  title: string;
+  text: string;
+};
+
+const { name, items } = Astro.props;
+---
+
+<div class="border-t border-border">
+  {items.map((item) => (
+    <details class="border-b border-border" name={name}>
+      <summary class="py-4 font-bold">{item.title}</summary>
+      <p class="pb-4">{item.text}</p>
+    </details>
+  ))}
+</div>

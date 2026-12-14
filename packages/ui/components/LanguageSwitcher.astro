@@ -1,0 +1,32 @@
+---
+interface Props {
+  label: string;
+  currentCode: string;
+  languages: {
+    code: string;
+    name: string;
+    href: string;
+    direction: "ltr" | "rtl";
+  }[];
+}
+
+const { label, currentCode, languages } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-wrap gap-4">
+    {languages.map((language) => (
+      <li>
+        <a
+          class="underline underline-offset-3 aria-current:font-bold aria-current:no-underline"
+          href={language.href}
+          lang={language.code}
+          dir={language.direction}
+          aria-current={language.code === currentCode ? "true" : undefined}
+        >
+          {language.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,26 @@
+---
+/** An on/off setting. It is a real checkbox, so the keyboard works by itself. */
+interface Props {
+  label: string;
+  name: string;
+  checked?: boolean;
+}
+
+const { label, name, checked = false } = Astro.props;
+---
+
+<label class="inline-flex cursor-pointer items-center gap-3 py-2">
+  <input
+    class="peer sr-only"
+    type="checkbox"
+    role="switch"
+    name={name}
+    checked={checked}
+  />
+  <!-- The track with its round knob. The knob moves when the switch is on. -->
+  <span
+    class="relative h-6 w-11 shrink-0 rounded-full bg-text-hint peer-checked:bg-primary peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary after:absolute after:inset-s-1 after:top-1/2 after:size-4 after:-translate-y-1/2 after:rounded-full after:bg-white peer-checked:after:inset-s-6 forced-colors:border forced-colors:after:bg-[CanvasText]"
+    aria-hidden="true"
+  ></span>
+  {label}
+</label>
