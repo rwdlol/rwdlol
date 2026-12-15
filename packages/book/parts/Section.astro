@@ -1,0 +1,15 @@
+---
+/** One part of a page: a heading, a short text and anything you put inside. */
+interface Props {
+  title: string;
+  text?: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<section class="flex flex-col gap-4">
+  <h2 class="text-section leading-7 font-semibold">{title}</h2>
+  {text && <p class="max-w-160">{text}</p>}
+  <slot />
+</section>

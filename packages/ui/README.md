@@ -2,7 +2,9 @@
 
 Accessible Astro components made with Tailwind CSS v4.
 
-The package has no texts and no translations. Your website gives every text to the component.
+Your website gives the texts to the components, so you can use any language.
+Three texts are still written in English inside the package: "Skip to content" and "Back to top"
+in `Default`, and "Your page" in an empty `DeviceMockup`.
 
 ## Folders
 
@@ -10,9 +12,21 @@ The package has no texts and no translations. Your website gives every text to t
 packages/ui/
   components/   small parts: Button, Input, Card, ...
   sections/     big parts of a page: Header, Hero, Footer, Form
-  pages/        page layouts: Default
+  pages/        page layouts
+  parts/        small pieces used inside other components
   index.ts      the list of everything
 ```
+
+The package is empty on purpose. The first version is saved in `backup/ui/`
+(Default, Header, Footer, Hero, Card, Accordion, Form, the page layouts and more), so you can look at it
+while you write your own components one by one.
+
+## New component
+
+1. Make `components/Button.astro` (or in `sections/`, `pages/`).
+2. Add one line to `index.ts`.
+3. Add sample values in `packages/book/examples.ts` and one sentence in `packages/book/descriptions.ts`.
+   The component book at `/book/` then shows it.
 
 The package has only the HTML of the components with Tailwind classes. It has no CSS file.
 Tailwind and the styles belong to your project, so you can change them.
@@ -29,7 +43,8 @@ Tailwind and the styles belong to your project, so you can change them.
    export default defineConfig({ vite: { plugins: [tailwindcss()] } });
    ```
 
-3. Make `src/styles/global.css` and copy this into it. The components need these names.
+3. Make `src/styles/global.css` and copy this into it. The components need these names:
+   without `--text-title`, for example, the big title looks like normal text.
    You can change every value.
 
    ```css
@@ -154,62 +169,6 @@ Tailwind and the styles belong to your project, so you can change them.
    <Button label="Send" />
    ```
 
-## Components
+The `Default` layout links to `/favicon.svg` and `/favicon.png`. Put both into your `public/` folder.
 
-| Component         | What it is                                |
-| ----------------- | ----------------------------------------- |
-| Default           | The frame of every page                   |
-| Header            | Site name and menu                        |
-| Footer            | Links and copyright at the bottom         |
-| Hero              | Big welcome area                          |
-| Card              | A box with a title, text and a link       |
-| Accordion         | Questions that open and close             |
-| Alert             | A colored message                         |
-| Button            | A button, or a link that looks like one   |
-| Link              | A text link                               |
-| Input             | One field of a form                       |
-| Form              | A form that sends its data to your API    |
-| LanguageSwitcher  | Links to the same page in other languages |
-| SignLanguageVideo | A video in sign language                  |
-| Switch            | A setting you turn on or off              |
-| PageTitle         | The big title at the start of a page      |
-| Section           | One part of a page with its heading       |
-| SideNav           | A menu on the side                        |
-| SegmentedControl  | A few choices side by side                |
-| DeviceMockup      | A page shown on iPhone, iPad or MacBook   |
-| CompanyLandingPage | A start page for a company              |
-| AppLandingPage     | A start page for an app                 |
-| ServiceLandingPage | A start page for one service            |
-
-## Rules
-
-- Write `rem` only for font sizes. Use `px` for everything else (`p-4` is 16px).
-- For left and right, use `ms-`, `me-`, `ps-`, `pe-` and `border-s-`. Then Arabic and Kurdish pages look right.
-
-## Send a form to your API
-
-```astro
-<Form
-  name="contact"
-  action="https://example.com/api/contact"
-  fields={[{ name: "email", type: "email", label: "Email", errorMessage: "Enter your email", required: true }]}
-  submitLabel="Send"
-  errorTitle="There is a problem"
-  errorMessage="Please correct the marked fields."
-  successTitle="Sent"
-  successMessage="Thank you."
-  failureTitle="Not sent"
-  failureMessage="Please try again later."
-/>
-```
-
-Your API gets a `POST` request with JSON like `{ "email": "name@example.com" }`.
-Answer with status 200 and the form shows the success message.
-
-- The API must check the data again. Checks in the browser can be skipped by anyone.
-- If the API is on another domain, it must allow your website (CORS).
-- Never put a secret key in `action`, because everyone can read it.
-
-## Component book
-
-The package [`@rwdlol/book`](../book/README.md) shows every component, its settings (types) and an example.
+For icons there is a second package, [`@rwdlol/icon`](../icon/README.md).

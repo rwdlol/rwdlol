@@ -1,0 +1,29 @@
+---
+import { Code } from "astro:components";
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+
+const code = `<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />`;
+---
+
+<FoundationLayout name="favicon">
+  <Section title="Preview" text="The files are in the public/ folder of your website.">
+    <ul class="flex flex-wrap items-end gap-8">
+      {[16, 32, 48, 96].map((size) => (
+        <li class="flex flex-col items-center gap-2">
+          <img src="/favicon.svg" alt="" width={size} height={size} />
+          <span class="text-text-hint">{size}px</span>
+        </li>
+      ))}
+    </ul>
+    <p class="flex gap-4">
+      <a class="text-primary underline underline-offset-3" href="/favicon.svg">favicon.svg</a>
+      <a class="text-primary underline underline-offset-3" href="/favicon.png">favicon.png</a>
+    </p>
+  </Section>
+
+  <Section title="How to use it" text="The Default page layout already has these two lines.">
+    <Code code={code} lang="html" theme="github-dark-high-contrast" class="rounded-sm p-4 text-base" />
+  </Section>
+</FoundationLayout>

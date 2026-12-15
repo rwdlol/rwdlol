@@ -1,0 +1,22 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+---
+
+<FoundationLayout name="logo">
+  <Section title="Logo" text="The file is public/logo.svg in your website.">
+    <div class="flex justify-center rounded-sm border border-border bg-surface p-12">
+      <img src="/logo.svg" alt="rwdlol logo" width="184" height="47" />
+    </div>
+    <p><a class="text-primary underline underline-offset-3" href="/logo.svg">Download logo.svg</a></p>
+  </Section>
+
+  <Section title="Rules">
+    <ul class="list-disc ps-6">
+      <li>Keep free space of 16px around the logo.</li>
+      <li>Do not make it lower than 24px.</li>
+      <li>Do not stretch, turn or recolour it.</li>
+      <li>Use it on a light background.</li>
+    </ul>
+  </Section>
+</FoundationLayout>

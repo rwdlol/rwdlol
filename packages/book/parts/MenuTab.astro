@@ -1,0 +1,59 @@
+---
+/** One tab of the menu. Tabs with the same "name" close each other. */
+import type { Tab } from "../menu";
+
+interface Props {
+  tab: Tab;
+  name: string;
+  level: number;
+  open?: boolean;
+}
+
+const { tab, name, level, open = false } = Astro.props;
+const currentPage = Astro.url.pathname;
+
+/* The deeper the tab, the further it moves in. */
+const indents = ["ps-6", "ps-10", "ps-14", "ps-18"];
+
+function hasCurrentPage(someTab: Tab): boolean {
+  return someTab.links.some((entry) =>
+    "href" in entry ? entry.href === currentPage : hasCurrentPage(entry),
+  );
+}
+---
+
+<details name={name} open={open || hasCurrentPage(tab)}>
+  <summary
+    class:list={[
+      "flex list-none items-center justify-between gap-3 pe-6 [&::-webkit-details-marker]:hidden",
+      level === 0 ? "py-4" : "py-2",
+      indents[level],
+    ]}
+  >
+    {tab.title}
+    <span
+      class="size-2 shrink-0 rotate-45 border-e-2 border-b-2 border-text-hint [[open]>summary>&]:-rotate-135"
+      aria-hidden="true"
+    ></span>
+  </summary>
+  <ul class:list={[level === 0 && "pb-3"]}>
+    {tab.links.map((entry) => (
+      <li>
+        {"href" in entry ? (
+          <a
+            class:list={[
+              "block py-2 pe-6 hover:underline aria-[current=page]:font-bold aria-[current=page]:text-headline",
+              indents[level + 1],
+            ]}
+            href={entry.href}
+            aria-current={entry.href === currentPage ? "page" : undefined}
+          >
+            {entry.label}
+          </a>
+        ) : (
+          <Astro.self tab={entry} name={`${name}-${tab.title}`} level={level + 1} />
+        )}
+      </li>
+    ))}
+  </ul>
+</details>

@@ -1,0 +1,33 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+import { readTokens } from "../../tokens";
+
+const breakpoints = readTokens("breakpoint").sort((a, b) => parseFloat(a.value) - parseFloat(b.value));
+---
+
+<FoundationLayout name="breakpoints">
+  <Section
+    title="Screen widths"
+    text="Styles without a prefix are for every screen. A prefix adds a style from that width up."
+  >
+    <table class="w-full border-collapse text-start">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 text-start">Name</th>
+          <th class="py-2 text-start">From</th>
+          <th class="py-2 text-start">Class</th>
+        </tr>
+      </thead>
+      <tbody>
+        {breakpoints.map(({ name, value }) => (
+          <tr class="border-b border-border">
+            <td class="py-2">{name}</td>
+            <td class="py-2">{value}</td>
+            <td class="py-2"><code>{name}:flex</code></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
+</FoundationLayout>

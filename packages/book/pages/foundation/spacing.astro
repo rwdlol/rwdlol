@@ -1,0 +1,35 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+import { spacingStep } from "../../tokens";
+
+const steps = [1, 2, 3, 4, 5, 6, 8, 12, 16];
+---
+
+<FoundationLayout name="spacing">
+  <Section
+    title="Steps"
+    text={`One step is ${spacingStep}px. "p-4" is 4 steps of space inside, "gap-4" is 4 steps between.`}
+  >
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="w-32 py-2 text-start">Step</th>
+          <th class="w-32 py-2 text-start">Size</th>
+          <th class="py-2 text-start">Looks like</th>
+        </tr>
+      </thead>
+      <tbody>
+        {steps.map((step) => (
+          <tr class="border-b border-border">
+            <td class="py-2">{step}</td>
+            <td class="py-2">{step * spacingStep}px</td>
+            <td class="py-2">
+              <div class="h-4 bg-primary" style={`width:${step * spacingStep}px`}></div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
+</FoundationLayout>

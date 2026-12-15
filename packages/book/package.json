@@ -10,6 +10,7 @@
     "./pages/*": "./pages/*"
   },
   "dependencies": {
+    "@rwdlol/icon": "*",
     "@rwdlol/ui": "*"
   },
   "peerDependencies": {

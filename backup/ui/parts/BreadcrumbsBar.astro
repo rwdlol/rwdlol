@@ -1,0 +1,13 @@
+---
+/** The line with the breadcrumbs under the header of a page layout. */
+import type { ComponentProps } from "astro/types";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+
+type Props = ComponentProps<typeof Breadcrumbs>;
+---
+
+<div class="border-b border-border">
+  <div class="mx-auto w-full max-w-256 px-5 py-2">
+    <Breadcrumbs {...Astro.props} />
+  </div>
+</div>

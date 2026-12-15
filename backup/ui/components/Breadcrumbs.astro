@@ -1,0 +1,38 @@
+---
+/** Shows where this page is: Start › Services › Passport. */
+interface Props {
+  /** The name of this navigation for screen readers. */
+  label: string;
+  /** The last item is the page you are on. */
+  items: { label: string; href?: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ol class="flex flex-wrap items-center gap-2">
+    {items.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {/* The arrow points the other way in Arabic, Persian and Sorani. */}
+        {index > 0 && (
+          <span
+            class="size-2 shrink-0 rotate-45 border-e-2 border-t-2 border-text-hint rtl:-rotate-45"
+            aria-hidden="true"
+          ></span>
+        )}
+        {index === items.length - 1 ? (
+          <span class="font-bold text-headline" aria-current="page">
+            {item.label}
+          </span>
+        ) : item.href ? (
+          <a class="underline underline-offset-3" href={item.href}>
+            {item.label}
+          </a>
+        ) : (
+          <span class="text-text-hint">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

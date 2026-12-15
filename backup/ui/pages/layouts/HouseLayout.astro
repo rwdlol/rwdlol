@@ -1,0 +1,30 @@
+---
+/** The smallest layout: header, hero, content and footer. For small websites. */
+import type { ComponentProps } from "astro/types";
+import Footer from "../../sections/Footer.astro";
+import Header from "../../sections/Header.astro";
+import Hero from "../../sections/Hero.astro";
+import Default from "../Default.astro";
+
+interface Props {
+  page: ComponentProps<typeof Default>;
+  header: ComponentProps<typeof Header>;
+  /** Only the start page needs a hero. */
+  hero?: ComponentProps<typeof Hero>;
+  footer: ComponentProps<typeof Footer>;
+}
+
+const { page, header, hero, footer } = Astro.props;
+---
+
+<Default {...page}>
+  <Header slot="header" {...header} />
+
+  {hero && <Hero slot="hero" {...hero} />}
+
+  <Fragment slot="main-content">
+    <slot />
+  </Fragment>
+
+  <Footer slot="footer" {...footer} />
+</Default>

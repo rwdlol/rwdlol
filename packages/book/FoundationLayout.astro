@@ -1,0 +1,24 @@
+---
+/** The frame of one Foundation page. Title and text come from foundation.ts. */
+import BookLayout from "./BookLayout.astro";
+import { foundation } from "./foundation";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const group = foundation.find((group) =>
+  group.pages.some((page) => page.name === name),
+);
+const page = group?.pages.find((page) => page.name === name);
+---
+
+<BookLayout
+  title={page?.label ?? name}
+  category={group?.title ?? "Foundation"}
+  text={page?.text ?? ""}
+  trail={["Foundation", group?.title ?? ""]}
+>
+  <slot />
+</BookLayout>

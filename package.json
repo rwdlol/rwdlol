@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@rwdlol/book": "*",
+    "@rwdlol/icon": "*",
     "@rwdlol/ui": "*",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"

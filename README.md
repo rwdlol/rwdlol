@@ -12,7 +12,7 @@ Silver medal at WorldSkills Germany 2025, which qualified me for the Albert Eins
 
 ## Skills
 
-- **Languages** JavaScript, TypeScript, PHP, Rust(learning)
+- **Languages** JavaScript, TypeScript, PHP, Rust (learning)
 - **Frontend** React, React Native, Next.js, Astro, Tailwind CSS, Framer Motion
 - **Backend** Hono, Express, Laravel
 - **Databases** PostgreSQL, MySQL, MariaDB, SQLite, Prisma

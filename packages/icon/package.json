@@ -1,0 +1,36 @@
+{
+  "name": "@rwdlol/icon",
+  "version": "1.0.0",
+  "description": "Simple SVG line icons that work as Astro components",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rawand <npm@rwd.lol>",
+  "homepage": "https://www.rwd.lol/book/foundation/icons/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rwdlol/rwdlol.git",
+    "directory": "packages/icon"
+  },
+  "bugs": "https://github.com/rwdlol/rwdlol/issues",
+  "keywords": [
+    "astro",
+    "svg",
+    "icons"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icons",
+    "index.ts",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

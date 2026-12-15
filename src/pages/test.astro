@@ -1,65 +1,103 @@
 ---
-import "../styles/global.css";
-import { Default } from "@rwdlol/ui";
 ---
 
-<Default lang="en" dir="ltr" title="Home" robots="index, follow" fullHero>
-  <header class="main" slot="header">
-    <div class="container mx-auto px-5 py-4">
-      <a class="logo inline-block" href="/">
-        <img alt="rwdlol logo" src="/logo.svg" width="184" height="47" />
-      </a>
+<!doctype html>
+<html lang="en" dir="ltr" class="antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="test" />
+    <meta name="Generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Home</title>
+  </head>
+  <body tabindex="-1">
+    <div class="page-top">
+      <header class="main">
+        <div class="container">
+          <a class="logo" href="/" title="">
+            <img alt="rwdlol logo" src="/logo.svg" width="184" height="47" />
+          </a>
+        </div>
+      </header>
     </div>
-  </header>
 
-  <nav class="main border-y border-border" slot="navigation">
-    <div class="container mx-auto px-5 py-3">
-      <div class="navigation">
-        <ul class="flex flex-wrap gap-5">
-          <li>
-            <a href="#design">Design</a>
-          </li>
-          <li>
-            <a href="#webentwicklung">Webentwicklung</a>
-          </li>
-          <li>
-            <a href="#hosting">Hosting</a>
-          </li>
-          <li>
-            <a href="#kunden">Kunden</a>
-          </li>
-          <li>
-            <a href="#karriere">Karriere</a>
-          </li>
-          <li>
-            <a href="#agentur">Agentur</a>
-          </li>
-        </ul>
+    <div class="dialog-off-canvas-main-canvas">
+      <div class="page">
+        <div class="all">
+          <div class="inner">
+            <div class="top">
+              <div class="container">
+                <div class="field-top"></div>
+              </div>
+            </div>
+
+            <main class="main">
+              <section class="container">
+                <div class="field-main"></div>
+              </section>
+            </main>
+          </div>
+        </div>
+
+        <button
+          class="scroll-to-top"
+          aria-label="Zurück zum Seitenanfang"
+          style="opacity: 0;"
+        >
+          <span class="emoji emoji-angle-up">∧</span>
+        </button>
+        <footer class="main">
+          <div class="container">
+            <section class="field-footer">
+              <div
+                class="paragraph-content-section background-none layout-wide has-divider"
+                data-level="+1"
+              >
+                <div class="inner-paragraph"></div>
+                <div class="inner-paragraph"></div>
+                <div class="inner-paragraph"></div>
+              </div>
+            </section>
+          </div>
+        </footer>
       </div>
     </div>
-  </nav>
 
-  <div class="container mx-auto px-5 py-8" slot="hero">
-    hero
-  </div>
+    <aside class="autoprivacy" inert="" style="display: none;">
+      <div class="autoprivacy-container" data-nosnippet="">
+        <div class="autoprivacy-focus" tabindex="-1">
+          <h1>Datenschutzeinstellungen</h1>
+          <p>
+            Wir nutzen auf dieser Website den datenschutzfreundlichen
+            Analysedienst „Plausible“, um die Nutzung unseres Online-Angebots
+            besser zu verstehen. Dabei werden keine Cookies gesetzt und laut
+            Anbieter keine personenbezogenen Daten gespeichert. Ihre IP-Adresse
+            wird anonymisiert verarbeitet und nicht dauerhaft gespeichert. Sie
+            können der Einbindung dennoch jederzeit widersprechen. Weitere
+            Informationen finden Sie in unseren Datenschutzhinweisen.
+          </p>
+        </div>
 
-  <section class="flex flex-col gap-4" slot="main-content">
-    <h2>content come here</h2>
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi placeat ab
-      fuga quibusdam eveniet perferendis ad amet sunt quasi voluptatibus,
-      corporis vero omnis dolor veritatis. Saepe excepturi incidunt et soluta.
-    </p>
-    <p>
-      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aut cum
-      praesentium ut, vero placeat pariatur alias facere iste recusandae ab,
-      consequatur magni voluptatem modi at architecto sit quos saepe aperiam!
-    </p>
-  </section>
-
-  <footer class="main border-t border-border" slot="footer">
-    <div class="container mx-auto px-5 py-6">
-      <section class="field-footer">footer here</section>
-    </div>
-  </footer>
-</Default>
+        <div class="button-wrapper">
+          <button class="button save hide" tabindex="0">
+            Speichern
+          </button>
+          <button class="button cancel hide" tabindex="0">
+            Abbrechen
+          </button>
+          <button class="button accept" tabindex="0">
+            Einverstanden
+          </button>
+          <button class="button deny" tabindex="0">
+            Weiter ohne Zusatzdienste
+          </button>
+          <a target="_blank" class="button privacy" href="/datenschutz">
+            Datenschutzhinweise
+          </a>
+        </div>
+      </div>
+    </aside>
+  </body>
+</html>

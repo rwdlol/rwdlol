@@ -1,0 +1,73 @@
+---
+import { Code } from "astro:components";
+import * as icons from "@rwdlol/icon";
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+
+const code = `---
+import { Search } from "@rwdlol/icon";
+---
+
+<Search />
+<Search width="32" height="32" />
+<Search class="text-primary" />
+<Search aria-hidden="false" role="img" aria-label="Search" />`;
+---
+
+<FoundationLayout name="icons">
+  <Section title="How to use them" text="An icon has the color of the text around it.">
+    <Code code={code} lang="astro" theme="github-dark-high-contrast" class="rounded-sm p-4 text-base" />
+  </Section>
+
+  {/* Stays hidden without JavaScript. Then all icons are just shown. */}
+  <div class="flex flex-col gap-2" data-icon-search hidden>
+    <label class="font-bold" for="icon-search">Search icons</label>
+    <p class="text-text-hint">For example "arrow" or "flag".</p>
+    <input class="w-full max-w-120 rounded-sm border border-text-hint bg-surface px-3 py-2" id="icon-search" name="icon-search" type="search" />
+    <p class="text-text-hint" role="status" data-icon-count></p>
+  </div>
+
+  <Section title="All icons">
+    <ul class="grid grid-cols-2 gap-4 tablet:grid-cols-4">
+      {Object.entries(icons).map(([name, Icon]) => (
+        <li class="flex flex-col items-center gap-2 rounded-sm border border-border p-4 text-headline [&[hidden]]:hidden" data-icon={name}>
+          <Icon width="32" height="32" />
+          <code class="max-w-full wrap-break-word text-text">{name}</code>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</FoundationLayout>
+
+<script>
+  function setUpSearch(search: HTMLElement) {
+    const input = search.querySelector("input");
+    const count = search.querySelector("[data-icon-count]");
+    if (!input || !count) return;
+
+    const icons = document.querySelectorAll<HTMLElement>("[data-icon]");
+    /* "Arrow left", "arrow-left" and "ArrowLeft" are the same search. */
+    const simple = (text: string) => text.toLowerCase().replace(/[\s-]/g, "");
+
+    const filter = () => {
+      const wanted = simple(input.value);
+      const names = new Set<string>();
+
+      icons.forEach((icon) => {
+        const name = icon.dataset["icon"] ?? "";
+        icon.hidden = !simple(name).includes(wanted);
+        if (!icon.hidden) names.add(name);
+      });
+
+      if (!wanted) count.textContent = "";
+      else if (names.size === 0) count.textContent = "No icon found.";
+      else count.textContent = `${names.size} found.`;
+    };
+
+    search.hidden = false;
+    input.addEventListener("input", filter);
+    filter();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-icon-search]").forEach(setUpSearch);
+</script>

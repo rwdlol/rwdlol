@@ -1,23 +1,36 @@
 @import "tailwindcss" source(none);
-
 /* Tailwind only creates the classes it finds in these folders. */
 @source "../pages";
 @source "../../node_modules/@rwdlol/ui";
 @source "../../node_modules/@rwdlol/book";
 
 @theme {
-  --spacing: 4px;
+  /* Remove the Tailwind defaults. */
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --container-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --perspective-*: initial;
+  --aspect-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --default-*: initial;
 
+  --color-*: initial;
   --color-background: #fefefe;
   --color-surface: #ffffff;
   --color-muted: #f5f5f7;
   --color-border: #d9d9de;
-
   --color-headline: #171717;
   --color-text: #333333;
   --color-foreground: #333333;
   --color-text-hint: #66666b;
-
   --color-primary: #0061d9;
   --color-primary-hover: #004ca8;
   --color-primary-light: #eaf2fd;
@@ -28,14 +41,24 @@
   --color-error: #c81616;
   --color-error-light: #fdeeee;
 
+  --font-*: initial;
   --font-sans: system-ui, sans-serif;
+
   --text-*: initial;
   --text-base: 16rem;
-  --radius-*: initial;
-  --container-*: initial;
+
+  --leading-*: initial;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
   --breakpoint-*: initial;
+  --breakpoint-pocket: 0px;
+  --breakpoint-mobile: 480px;
   --breakpoint-tablet: 768px;
   --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-wide: 1600px;
+  --breakpoint-ultra-wide: 1920px;
 }
 
 @layer base {
@@ -46,7 +69,7 @@
   }
 
   body {
-    @apply flex flex-col min-h-dvh font-sans text-base text-foreground bg-background leading-normal;
+    @apply block font-sans text-base text-foreground bg-background leading-normal;
   }
 
   input,

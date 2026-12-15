@@ -1,4 +1,5 @@
 import type { AstroIntegration } from "astro";
+import { foundation } from "./foundation";
 
 /** Adds the component book to a website, at the address /book/. */
 export default function rwdlolBook(): AstroIntegration {
@@ -6,18 +7,21 @@ export default function rwdlolBook(): AstroIntegration {
     name: "@rwdlol/book",
     hooks: {
       "astro:config:setup": ({ injectRoute }) => {
-        injectRoute({
-          pattern: "/book",
-          entrypoint: "@rwdlol/book/pages/index.astro",
-        });
-        injectRoute({
-          pattern: "/book/[name]",
-          entrypoint: "@rwdlol/book/pages/component.astro",
-        });
-        injectRoute({
-          pattern: "/book/[name]/preview",
-          entrypoint: "@rwdlol/book/pages/preview.astro",
-        });
+        /* "prerender" keeps the book static, also on a server-rendered website. */
+        const addPage = (pattern: string, file: string) =>
+          injectRoute({
+            pattern,
+            entrypoint: `@rwdlol/book/pages/${file}.astro`,
+            prerender: true,
+          });
+
+        addPage("/book", "index");
+        addPage("/book/[name]", "component");
+        addPage("/book/[name]/preview", "preview");
+
+        for (const { name } of foundation.flatMap((group) => group.pages)) {
+          addPage(`/book/foundation/${name}`, `foundation/${name}`);
+        }
       },
     },
   };

@@ -1,0 +1,50 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+import { readTokens } from "../../tokens";
+
+const fonts = readTokens("font").filter(({ name }) => !name.includes("-"));
+const sizes = readTokens("text").filter(({ value }) => value.endsWith("rem"));
+const sample = "The quick brown fox jumps over the lazy dog.";
+
+const languages = [
+  { code: "en", name: "English", dir: "ltr", text: "Welcome to our city." },
+  { code: "de", name: "German", dir: "ltr", text: "Willkommen in unserer Stadt." },
+  { code: "kmr", name: "Kurdish Kurmanji", dir: "ltr", text: "Hûn bi xêr hatin bajarê me." },
+  { code: "ckb", name: "Kurdish Sorani", dir: "rtl", text: "بەخێربێن بۆ شارەکەمان." },
+  { code: "ar", name: "Arabic", dir: "rtl", text: "مرحبا بكم في مدينتنا." },
+  { code: "fa", name: "Persian", dir: "rtl", text: "به شهر ما خوش آمدید." },
+];
+---
+
+<FoundationLayout name="typography">
+  <Section title="Font">
+    <ul class="flex flex-col gap-2">
+      {fonts.map(({ name, value }) => (
+        <li><code>font-{name}</code>: {value}</li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Text sizes" text="Only the font size is written in rem. 1rem is 1px here.">
+    <ul class="flex flex-col gap-4">
+      {sizes.map(({ name, value }) => (
+        <li class="border-b border-border pb-4">
+          <p class="text-text-hint"><code>text-{name}</code> · {value}</p>
+          <p style={`font-size:${value}`}>{sample}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="Languages" text="Every language must be easy to read.">
+    <ul class="flex flex-col gap-4">
+      {languages.map(({ code, name, dir, text }) => (
+        <li class="border-b border-border pb-4">
+          <p class="text-text-hint">{name}</p>
+          <p lang={code} dir={dir}>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</FoundationLayout>

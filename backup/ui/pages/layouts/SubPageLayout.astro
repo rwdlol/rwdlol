@@ -1,0 +1,39 @@
+---
+/** A page deep inside a website: breadcrumbs and a menu next to the text. */
+import type { ComponentProps } from "astro/types";
+import BreadcrumbsBar from "../../parts/BreadcrumbsBar.astro";
+import Footer from "../../sections/Footer.astro";
+import Header from "../../sections/Header.astro";
+import PageTitle from "../../sections/PageTitle.astro";
+import SideMenu from "../../sections/SideMenu.astro";
+import Default from "../Default.astro";
+
+interface Props {
+  page: ComponentProps<typeof Default>;
+  header: ComponentProps<typeof Header>;
+  breadcrumbs: ComponentProps<typeof BreadcrumbsBar>;
+  sideMenu: ComponentProps<typeof SideMenu>;
+  title: string;
+  text?: string;
+  footer: ComponentProps<typeof Footer>;
+}
+
+const { page, header, breadcrumbs, sideMenu, title, text, footer } =
+  Astro.props;
+---
+
+<Default {...page}>
+  <Header slot="header" {...header} />
+  <BreadcrumbsBar slot="navigation" {...breadcrumbs} />
+
+  <div class="grid items-start gap-8 laptop:grid-cols-[256px_1fr]" slot="main-content">
+    <SideMenu {...sideMenu} />
+
+    <div class="flex min-w-0 flex-col gap-8">
+      <PageTitle title={title} {...text !== undefined && { text }} />
+      <slot />
+    </div>
+  </div>
+
+  <Footer slot="footer" {...footer} />
+</Default>

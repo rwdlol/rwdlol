@@ -1,27 +1,54 @@
 ---
-import { Card, Section } from "@rwdlol/ui";
+import Section from "../parts/Section.astro";
 import BookLayout from "../BookLayout.astro";
 import { components, groups } from "../components";
+import { foundation } from "../foundation";
 ---
 
 <BookLayout
   title="All components"
-  text="Choose a component. You see how it looks, which settings it has and how to use it."
+  text="Choose a page. You see how it looks, which settings it has and how to use it."
 >
-  {groups.map((group) => (
-    <Section title={group.charAt(0).toUpperCase() + group.slice(1)}>
+  {foundation.map((group) => (
+    <Section title={group.title}>
       <div class="grid gap-4 tablet:grid-cols-2">
-        {components
-          .filter((component) => component.group === group)
-          .map(({ name, description }) => (
-            <Card
-              title={name}
-              text={description}
-              href={`/book/${name}/`}
-              linkLabel={`Open ${name}`}
-            />
-          ))}
+        {group.pages.map(({ name, label, text }) => (
+          <a
+            class="flex flex-col gap-2 rounded-sm border border-border border-t-4 border-t-primary bg-surface p-6 hover:bg-primary-light"
+            href={`/book/foundation/${name}/`}
+          >
+            <h3 class="font-bold text-headline">{label}</h3>
+            <p>{text}</p>
+          </a>
+        ))}
       </div>
     </Section>
+  ))}
+
+  {components.length === 0 && (
+    <Section
+      title="Components"
+      text="There are no components yet. Write the first one in packages/ui/components/ and add it to packages/ui/index.ts. The old ones are saved in backup/ui/."
+    />
+  )}
+
+  {groups.map((group) => (
+    components.some((component) => component.group === group) && (
+      <Section title={group.charAt(0).toUpperCase() + group.slice(1)}>
+        <div class="grid gap-4 tablet:grid-cols-2">
+          {components
+            .filter((component) => component.group === group)
+            .map(({ name, description }) => (
+              <a
+                class="flex flex-col gap-2 rounded-sm border border-border border-t-4 border-t-primary bg-surface p-6 hover:bg-primary-light"
+                href={`/book/${name}/`}
+              >
+                <h3 class="font-bold text-headline">{name}</h3>
+                <p>{description}</p>
+              </a>
+            ))}
+        </div>
+      </Section>
+    )
   ))}
 </BookLayout>

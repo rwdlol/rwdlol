@@ -1,6 +1,5 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { Alert } from "@rwdlol/ui";
 import { components, type BookComponent } from "../components";
 import "/src/styles/global.css";
 
@@ -38,6 +37,8 @@ const isEdgeToEdge = ["Header", "Hero", "Footer", "SideNav"].includes(name);
     <p slot="footer" class="border-t border-border p-4">
       footer slot
     </p>
+    <!-- Layouts put their content here. Default has no use for it. -->
+    <p class="border border-border p-4">Your content goes here.</p>
   </Component>
 )}
 
@@ -50,11 +51,9 @@ const isEdgeToEdge = ["Header", "Hero", "Footer", "SideNav"].includes(name);
     </head>
     <body class:list={["gap-4", !isEdgeToEdge && "p-6"]}>
       {examples.length === 0 && (
-        <Alert
-          type="warning"
-          title="No example yet"
-          message={`Add values for ${name} in packages/book/examples.ts.`}
-        />
+        <p class="border border-warning bg-warning-light p-4">
+          No example yet. Add values for {name} in packages/book/examples.ts.
+        </p>
       )}
       {examples.map(({ slotText, ...settings }) => (
         <div>

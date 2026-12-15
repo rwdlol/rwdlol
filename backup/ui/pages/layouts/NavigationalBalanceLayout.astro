@@ -1,0 +1,48 @@
+---
+/** For middle sized websites: menu with up to three levels and breadcrumbs. */
+import type { ComponentProps } from "astro/types";
+import Link from "../../components/Link.astro";
+import BreadcrumbsBar from "../../parts/BreadcrumbsBar.astro";
+import Footer from "../../sections/Footer.astro";
+import Header from "../../sections/Header.astro";
+import Hero from "../../sections/Hero.astro";
+import Section from "../../sections/Section.astro";
+import Default from "../Default.astro";
+
+interface Props {
+  page: ComponentProps<typeof Default>;
+  header: ComponentProps<typeof Header>;
+  breadcrumbs: ComponentProps<typeof BreadcrumbsBar>;
+  hero?: ComponentProps<typeof Hero>;
+  /** Links under the content. On phones they are easier than the menu. */
+  related?: { title: string; links: { label: string; href: string }[] };
+  footer: ComponentProps<typeof Footer>;
+}
+
+const { page, header, breadcrumbs, hero, related, footer } = Astro.props;
+---
+
+<Default {...page}>
+  <Header slot="header" {...header} />
+  <BreadcrumbsBar slot="navigation" {...breadcrumbs} />
+
+  {hero && <Hero slot="hero" {...hero} />}
+
+  <Fragment slot="main-content">
+    <slot />
+
+    {related && (
+      <Section title={related.title}>
+        <ul class="flex flex-wrap gap-5">
+          {related.links.map((link) => (
+            <li>
+              <Link {...link} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+  </Fragment>
+
+  <Footer slot="footer" {...footer} />
+</Default>

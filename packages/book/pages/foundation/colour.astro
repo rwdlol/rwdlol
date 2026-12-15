@@ -1,0 +1,26 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+import { readTokens } from "../../tokens";
+
+const colours = readTokens("color");
+---
+
+<FoundationLayout name="colour">
+  <Section
+    title="Colours"
+    text='Use the name, not the value: "bg-primary", "text-primary" or "border-primary". Change the values in src/styles/global.css.'
+  >
+    <ul class="grid gap-4 tablet:grid-cols-3">
+      {colours.map(({ name, value }) => (
+        <li class="overflow-hidden rounded-sm border border-border">
+          <div class="h-20 border-b border-border" style={`background:${value}`}></div>
+          <div class="p-3">
+            <p class="font-bold text-headline">{name}</p>
+            <p class="text-text-hint"><code>{value}</code></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</FoundationLayout>

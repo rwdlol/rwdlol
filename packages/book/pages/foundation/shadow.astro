@@ -1,0 +1,25 @@
+---
+import Section from "../../parts/Section.astro";
+import FoundationLayout from "../../FoundationLayout.astro";
+
+/* The full class names are written here, so Tailwind creates them. */
+const shadows = [
+  { name: "shadow-sm", use: "Cards", style: "shadow-sm" },
+  { name: "shadow-md", use: "Menus that open over the page", style: "shadow-md" },
+  { name: "shadow-lg", use: "Dialogs", style: "shadow-lg" },
+  { name: "shadow-xl", use: "Very rare", style: "shadow-xl" },
+];
+---
+
+<FoundationLayout name="shadow">
+  <Section title="Shadows" text="Use few shadows. A border is often enough.">
+    <ul class="grid gap-8 tablet:grid-cols-2">
+      {shadows.map(({ name, use, style }) => (
+        <li class:list={["rounded-sm bg-surface p-6", style]}>
+          <p class="font-bold text-headline"><code>{name}</code></p>
+          <p class="text-text-hint">{use}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</FoundationLayout>

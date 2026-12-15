@@ -1,19 +1,20 @@
 ---
-import { Default, Footer, PageTitle, SideNav } from "@rwdlol/ui";
 import { version } from "../ui/package.json";
-import type { ComponentProps } from "astro/types";
+import MenuTab from "./parts/MenuTab.astro";
+import type { Tab } from "./menu";
 import { components, groups, toWords, type BookComponent } from "./components";
+import { foundation } from "./foundation";
 import "/src/styles/global.css";
 
 interface Props {
   title: string;
   category?: string;
   text: string;
+  /** The steps between "Component book" and this page, for the breadcrumbs. */
+  trail?: string[];
 }
 
-const { title, category = "Component book", text } = Astro.props;
-
-type Tab = ComponentProps<typeof SideNav>["groups"][number];
+const { title, category = "Component book", text, trail } = Astro.props;
 
 /* One tab: first its own components, then one tab for each folder inside. */
 function makeTab(title: string, inside: BookComponent[], depth: number): Tab {
@@ -34,42 +35,107 @@ function makeTab(title: string, inside: BookComponent[], depth: number): Tab {
   return { title, links: [...links, ...tabs] };
 }
 
-const menu = groups.map((group) =>
+const foundationTab: Tab = {
+  title: "Foundation",
+  links: foundation.map((group) => ({
+    title: group.title,
+    links: group.pages.map(({ name, label }) => ({
+      label,
+      href: `/book/foundation/${name}/`,
+    })),
+  })),
+};
+
+/* A group without components has no tab yet. */
+const componentTabs = groups
+  .filter((group) => components.some((component) => component.group === group))
+  .map((group) =>
   makeTab(
     toWords(group),
     components.filter((component) => component.group === group),
     0,
   ),
 );
+const menu = [foundationTab, ...componentTabs];
+const openFirst = trail === undefined;
 ---
 
-<Default
-  lang="en"
-  dir="ltr"
-  title={`${title} – Component book`}
-  description={text}
-  robots="index, follow"
->
-  <SideNav
-    slot="side-navigation"
-    title="Component book"
-    subtitle={`Version ${version}`}
-    homeHref="/book/"
-    groups={menu}
-    menuLabel="Menu"
-    navigationLabel="Components"
-  />
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={text} />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} – Component book</title>
+  </head>
+  <body id="top">
+    <a
+      class="sr-only focus:not-sr-only focus:bg-primary focus:p-3 focus:text-white"
+      href="#content"
+    >
+      Skip to content
+    </a>
 
-  <Fragment slot="main-content">
-    <PageTitle title={title} category={category} text={text} />
-    <slot />
-  </Fragment>
+    <div class="flex flex-1 flex-col laptop:flex-row">
+      <div class="bg-muted laptop:sticky laptop:top-0 laptop:h-screen laptop:w-80 laptop:shrink-0 laptop:overflow-y-auto">
+        <div class="flex flex-col gap-1 p-6">
+          <a class="text-h4 font-bold text-headline" href="/book/">Component book</a>
+          <p class="text-text-hint">Version {version}</p>
+        </div>
+        <nav aria-label="Book">
+          {menu.map((group, index) => (
+            <div class="border-b border-border">
+              <MenuTab tab={group} name="book-menu" level={0} open={openFirst && index === 0} />
+            </div>
+          ))}
+        </nav>
+      </div>
 
-  <Footer
-    slot="footer"
-    links={[{ label: "All components", href: "/book/" }]}
-    copyright={`@rwdlol/ui ${version}`}
-    navigationLabel="Footer"
-    narrow
-  />
-</Default>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <main class="flex-1" id="content" tabindex="-1">
+          <div class="mx-auto flex w-full max-w-196 flex-col gap-12 px-6 py-8">
+            {trail && (
+              <nav aria-label="Breadcrumbs">
+                <ol class="flex flex-wrap items-center gap-2">
+                  <li><a class="underline underline-offset-3" href="/book/">Component book</a></li>
+                  {trail.map((label) => (
+                    <li class="flex items-center gap-2">
+                      <span class="size-2 shrink-0 rotate-45 border-e-2 border-t-2 border-text-hint rtl:-rotate-45" aria-hidden="true"></span>
+                      <span class="text-text-hint">{label}</span>
+                    </li>
+                  ))}
+                  <li class="flex items-center gap-2">
+                    <span class="size-2 shrink-0 rotate-45 border-e-2 border-t-2 border-text-hint rtl:-rotate-45" aria-hidden="true"></span>
+                    <span class="font-bold text-headline" aria-current="page">{title}</span>
+                  </li>
+                </ol>
+              </nav>
+            )}
+
+            <div class="flex flex-col gap-4">
+              <div>
+                <p class="text-text-hint">{category}</p>
+                <h1 class="leading-tight font-normal wrap-break-word tablet:text-title">{title}</h1>
+              </div>
+              {text && <p class="max-w-160">{text}</p>}
+            </div>
+
+            <slot />
+          </div>
+        </main>
+
+        <a class="mx-auto my-4 underline" href="#top">Back to top</a>
+
+        <footer class="border-t border-border">
+          <div class="mx-auto flex w-full max-w-196 flex-wrap justify-between gap-4 px-6 py-6">
+            <a class="underline underline-offset-3" href="/book/">All components</a>
+            <p class="text-text-hint">@rwdlol/ui {version}</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

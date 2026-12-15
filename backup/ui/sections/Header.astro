@@ -1,0 +1,185 @@
+---
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import type { ComponentProps } from "astro/types";
+
+/* A menu link can hold more links. The menu shows up to three levels. */
+type MenuLink = { label: string; href: string; links?: MenuLink[] };
+
+interface Props {
+  siteName: string;
+  homeHref: string;
+  links: MenuLink[];
+  menuLabel: string;
+  navigationLabel: string;
+  /** A small bar above the header, with links to other websites. */
+  topBar?: { label: string; links: { label: string; href: string }[] };
+  languages?: ComponentProps<typeof LanguageSwitcher>;
+  /** The name of the part of the website, shown above the menu. */
+  sectionTitle?: string;
+}
+
+const {
+  siteName,
+  homeHref,
+  links,
+  menuLabel,
+  navigationLabel,
+  topBar,
+  languages,
+  sectionTitle,
+} = Astro.props;
+const currentPage = Astro.url.pathname;
+
+/* A big menu gets its own line. */
+const ownLine = sectionTitle !== undefined || links.some((link) => link.links);
+
+const linkClass =
+  "hover:underline aria-[current=page]:font-bold aria-[current=page]:text-primary";
+---
+
+<header class="border-b border-border bg-surface" data-header>
+  {topBar && (
+    <nav class="bg-muted" aria-label={topBar.label}>
+      <ul class="mx-auto flex w-full max-w-256 flex-wrap justify-end gap-4 px-5 py-2">
+        {topBar.links.map((link) => (
+          <li>
+            <a class="hover:underline" href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  <div class="mx-auto flex w-full max-w-256 flex-wrap items-center justify-between gap-4 px-5 py-4">
+    <a class="me-auto text-h4 font-bold text-headline" href={homeHref}>
+      {siteName}
+    </a>
+
+    {languages && <LanguageSwitcher {...languages} />}
+
+    <!-- The button stays hidden when JavaScript is off, so the links stay visible. -->
+    <div class="hidden max-tablet:block">
+      <button
+        class="rounded-sm border border-text-hint px-4 py-2"
+        aria-expanded="false"
+        hidden
+      >
+        {menuLabel}
+      </button>
+    </div>
+
+    {sectionTitle && <p class="w-full font-bold text-headline">{sectionTitle}</p>}
+
+    <nav
+      class:list={["max-tablet:w-full", ownLine && "w-full"]}
+      aria-label={navigationLabel}
+      data-menu
+    >
+      <ul class="flex flex-wrap gap-5 max-tablet:flex-col max-tablet:gap-3">
+        {links.map((link) => (
+          <li class="relative flex flex-wrap items-center gap-x-2">
+            <a
+              class={linkClass}
+              href={link.href}
+              aria-current={link.href === currentPage ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+
+            {link.links && (
+              /* <details> opens without JavaScript. Only one is open at a time. */
+              <details class="group max-tablet:w-full" name="header-menu">
+                <summary
+                  class="flex size-6 list-none items-center justify-center max-tablet:absolute max-tablet:end-0 max-tablet:top-0 [&::-webkit-details-marker]:hidden"
+                  aria-label={link.label}
+                >
+                  <span
+                    class="size-2 rotate-45 border-b-2 border-e-2 border-text-hint group-open:-rotate-135"
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <ul class="flex flex-col gap-2 border-border tablet:absolute tablet:start-0 tablet:top-full tablet:z-10 tablet:w-64 tablet:rounded-sm tablet:border tablet:bg-surface tablet:p-4 tablet:shadow-md max-tablet:ps-4 max-tablet:pt-2">
+                  {link.links.map((child) => (
+                    <li>
+                      <a
+                        class={linkClass}
+                        href={child.href}
+                        aria-current={child.href === currentPage ? "page" : undefined}
+                      >
+                        {child.label}
+                      </a>
+                      {child.links && (
+                        <ul class="flex flex-col gap-2 ps-4 pt-2">
+                          {child.links.map((grandchild) => (
+                            <li>
+                              <a
+                                class={linkClass}
+                                href={grandchild.href}
+                                aria-current={grandchild.href === currentPage ? "page" : undefined}
+                              >
+                                {grandchild.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function setUpMenu(header: HTMLElement) {
+    const button = header.querySelector("button");
+    const navigation = header.querySelector("[data-menu]");
+    if (!button || !navigation) return;
+
+    const openMenu = (isOpen: boolean) => {
+      button.setAttribute("aria-expanded", String(isOpen));
+      /* Only small screens hide the menu. Big screens always show it. */
+      navigation.classList.toggle("max-tablet:hidden", !isOpen);
+    };
+
+    /* Closes every open list, except the one that was clicked. */
+    const closeLists = (clicked?: Node) => {
+      header.querySelectorAll("details[open]").forEach((list) => {
+        if (!clicked || !list.contains(clicked)) list.removeAttribute("open");
+      });
+    };
+
+    button.hidden = false;
+    openMenu(false);
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      openMenu(!isOpen);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node) closeLists(event.target);
+    });
+
+    header.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+
+      /* First close the open list. When there is none, close the menu. */
+      const list = header.querySelector("details[open]");
+      if (list) {
+        closeLists();
+        list.querySelector("summary")?.focus();
+        return;
+      }
+      openMenu(false);
+      button.focus();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-header]").forEach(setUpMenu);
+</script>
