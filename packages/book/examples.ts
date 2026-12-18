@@ -320,7 +320,7 @@ const blogPosts = [1, 2, 3].map((n) => ({
 const teamMembers = [1, 2, 3, 4].map(() => ({ name: "Full name", role: "Job title", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." }));
 
 export const examples: Examples = {
-  /* ---- the first version, restored from backup/ ---- */
+  /* ---- the first version ---- */
   Accordion: [
     {
       name: "questions",

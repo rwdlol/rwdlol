@@ -5,10 +5,9 @@ import type * as ui from "@rwdlol/ui";
  *
  *   Button: "Something to press, or a link that looks like a button.",
  *
- * The old sentences are saved in backup/book/descriptions.ts.
  */
 export const descriptions: { [Name in keyof typeof ui]: string } = {
-  /* the first version, restored from backup/ */
+  /* the first version */
   Accordion: "A list of questions that open and close.",
   Alert: "A message that must be seen.",
   Breadcrumbs: "Shows where this page is.",

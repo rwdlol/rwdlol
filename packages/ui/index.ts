@@ -3,7 +3,7 @@
  * Texts are not written here: your website gives them to the components.
  */
 
-/* the first version, restored from backup/ */
+/* the first version */
 /* components */
 export { default as Accordion } from "./components/Accordion.astro";
 export { default as Alert } from "./components/Alert.astro";
