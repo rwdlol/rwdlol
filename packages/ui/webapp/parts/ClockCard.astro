@@ -1,0 +1,40 @@
+---
+import { Trash } from "@rwdlol/icon";
+
+interface Props {
+  /** With "add" the card is an "Add new" button and the other settings are not used. */
+  add?: string;
+  city?: string;
+  time?: string;
+  zone?: string;
+  /** The difference to your own time, like "+2h". */
+  offset?: string;
+  removeLabel?: string;
+}
+
+const { add, city, time, zone, offset, removeLabel } = Astro.props;
+---
+
+{
+  add ? (
+    <button class="flex h-60 w-125 items-center justify-center border border-black bg-white text-base text-black hover:bg-muted" type="button">
+      {add}
+    </button>
+  ) : (
+    <article class="relative flex h-60 w-125 flex-col justify-between border border-black bg-white px-8 py-7 text-black">
+      <p class="text-small">{city}</p>
+      <p class="flex items-center gap-4 text-h4">
+        {time}
+        {offset && <span class="rounded-full bg-black px-4 text-small text-white">{offset}</span>}
+      </p>
+      <p class="text-small">{zone}</p>
+      {
+        removeLabel && (
+          <button class="absolute top-7 right-8" type="button" aria-label={removeLabel}>
+            <Trash class="size-7" />
+          </button>
+        )
+      }
+    </article>
+  )
+}

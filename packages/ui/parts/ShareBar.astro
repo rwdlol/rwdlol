@@ -1,0 +1,93 @@
+---
+import { Close, Globe, Mail, Print, ChevronDown, ExternalLink } from "@rwdlol/icon";
+
+interface Props {
+  printLabel: string;
+  shareLabel: string;
+  listenLabel: string;
+  /** The language that is shown now, for example "FR - Français". */
+  language: string;
+  panelTitle: string;
+  panelLinks: { label: string; href: string; kind?: "mail" | "link" | "social" }[];
+  closeLabel: string;
+}
+
+const {
+  printLabel,
+  shareLabel,
+  listenLabel,
+  language,
+  panelTitle,
+  panelLinks,
+  closeLabel,
+} = Astro.props;
+
+const iconButton =
+  "flex size-24 items-center justify-center rounded-full text-navy hover:bg-primary-light";
+---
+
+<div class="mx-auto flex w-full max-w-desktop flex-col gap-10 px-16 py-12">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <button class={iconButton} type="button" aria-label={printLabel}>
+        <Print class="size-12" />
+      </button>
+      <button
+        class="flex size-24 items-center justify-center rounded-full bg-navy text-white"
+        type="button"
+        aria-label={shareLabel}
+        aria-expanded="true"
+      >
+        <svg class="size-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+          <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" />
+        </svg>
+      </button>
+      <button class={iconButton} type="button" aria-label={listenLabel}>
+        <svg class="size-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="8" cy="8" r="4" /><path d="M2 21c0-4 3-7 6-7s6 3 6 7M16 6c2 1.5 2 5 0 6.500M19 3c4 3 4 9 0 12" />
+        </svg>
+      </button>
+    </div>
+
+    <button
+      class="flex h-24 items-center gap-4 border border-border bg-white px-8 text-small font-medium text-navy"
+      type="button"
+    >
+      <Globe class="size-10" />
+      {language}
+      <ChevronDown class="size-8" />
+    </button>
+  </div>
+
+  <section class="relative bg-sand px-12 py-12" aria-label={panelTitle}>
+    <h2 class="text-small font-medium text-black">{panelTitle}</h2>
+    <button
+      class="absolute top-8 right-12 p-2 text-black"
+      type="button"
+      aria-label={closeLabel}
+    >
+      <Close class="size-8" />
+    </button>
+    <ul class="mt-12 flex flex-wrap gap-x-10 gap-y-6 text-small font-medium text-navy">
+      {
+        panelLinks.map((link) => (
+          <li>
+            <a class="flex items-center gap-4 px-2 py-2 hover:underline" href={link.href}>
+              {link.kind === "mail" ? (
+                <Mail class="size-10" />
+              ) : link.kind === "link" ? (
+                <ExternalLink class="size-10" />
+              ) : (
+                <span class="flex size-10 items-center justify-center rounded-full border-2 border-navy text-tiny font-bold" aria-hidden="true">
+                  {link.label.charAt(0)}
+                </span>
+              )}
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>

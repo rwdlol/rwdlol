@@ -1,0 +1,36 @@
+---
+import TextField from "../../components/ui/TextField.astro";
+import Textarea from "../../components/ui/Textarea.astro";
+import Checkbox from "../../components/ui/Checkbox.astro";
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  nameLabel: string;
+  emailLabel: string;
+  messageLabel: string;
+  consentLabel: string;
+  submitLabel: string;
+  /** The address the form is sent to. */
+  action: string;
+}
+
+const { title, text, nameLabel, emailLabel, messageLabel, consentLabel, submitLabel, action } = Astro.props;
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-200 flex-col gap-16">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-bold text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+    <form class="flex flex-col gap-10" action={action} method="post">
+      <TextField label={nameLabel} name="contact-name" />
+      <TextField label={emailLabel} name="contact-email" type="email" />
+      <Textarea label={messageLabel} name="contact-message" rows={4} />
+      <Checkbox label={consentLabel} name="contact-consent" />
+      <div><ActionButton label={submitLabel} type="submit" variant="dark" /></div>
+    </form>
+  </div>
+</section>

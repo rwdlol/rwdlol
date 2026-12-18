@@ -1,0 +1,44 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../BaseLayout.astro";
+import LandingNav from "../../sections/landing/LandingNav.astro";
+import ProviderSummary from "../../sections/landing/ProviderSummary.astro";
+import DataTable from "../../sections/landing/DataTable.astro";
+import CouponList from "../../sections/landing/CouponList.astro";
+import FaqSection from "../../sections/landing/FaqSection.astro";
+import AlternativesGrid from "../../sections/landing/AlternativesGrid.astro";
+import CtaBanner from "../../sections/landing/CtaBanner.astro";
+import SiteFooter from "../../parts/SiteFooter.astro";
+
+interface Props {
+  title: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  skipLinkLabel?: string;
+  nav: ComponentProps<typeof LandingNav>;
+  summary: ComponentProps<typeof ProviderSummary>;
+  tables: ComponentProps<typeof DataTable>[];
+  coupons: ComponentProps<typeof CouponList>;
+  faq: ComponentProps<typeof FaqSection>;
+  alternatives: ComponentProps<typeof AlternativesGrid>;
+  help: ComponentProps<typeof CtaBanner>;
+  disclosure: string;
+  footer: ComponentProps<typeof SiteFooter>;
+}
+
+const { title, lang, dir, skipLinkLabel, nav, summary, tables, coupons, faq, alternatives, help, disclosure, footer } = Astro.props;
+---
+
+<BaseLayout title={title} lang={lang} dir={dir} skipLinkLabel={skipLinkLabel}>
+  <LandingNav slot="header" {...nav} />
+  <div class="bg-[#fafafa]">
+    <ProviderSummary {...summary} />
+    {tables.map((table) => <DataTable {...table} />)}
+    <CouponList {...coupons} />
+    <FaqSection {...faq} />
+    <AlternativesGrid {...alternatives} />
+    <CtaBanner {...help} />
+    <p class="mx-auto max-w-desktop px-16 pb-24 text-center text-tiny text-text italic">{disclosure}</p>
+  </div>
+  <SiteFooter slot="footer" {...footer} />
+</BaseLayout>

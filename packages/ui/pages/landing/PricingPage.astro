@@ -1,0 +1,43 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../BaseLayout.astro";
+import LandingNav from "../../sections/landing/LandingNav.astro";
+import PricingPlans from "../../sections/landing/PricingPlans.astro";
+import LogoStrip from "../../sections/landing/LogoStrip.astro";
+import StatRow from "../../sections/landing/StatRow.astro";
+import ComparisonTable from "../../sections/landing/ComparisonTable.astro";
+import ReviewCards from "../../sections/landing/ReviewCards.astro";
+import CtaBanner from "../../sections/landing/CtaBanner.astro";
+import FaqSection from "../../sections/landing/FaqSection.astro";
+import LandingFooter from "../../sections/landing/LandingFooter.astro";
+
+interface Props {
+  title: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  skipLinkLabel?: string;
+  nav: ComponentProps<typeof LandingNav>;
+  pricing: ComponentProps<typeof PricingPlans>;
+  logos: ComponentProps<typeof LogoStrip>;
+  stats: ComponentProps<typeof StatRow>;
+  comparison: ComponentProps<typeof ComparisonTable>;
+  reviews: ComponentProps<typeof ReviewCards>;
+  cta: ComponentProps<typeof CtaBanner>;
+  faq: ComponentProps<typeof FaqSection>;
+  footer: ComponentProps<typeof LandingFooter>;
+}
+
+const { title, lang, dir, skipLinkLabel, nav, pricing, logos, stats, comparison, reviews, cta, faq, footer } = Astro.props;
+---
+
+<BaseLayout title={title} lang={lang} dir={dir} skipLinkLabel={skipLinkLabel}>
+  <LandingNav slot="header" {...nav} />
+  <PricingPlans {...pricing} />
+  <LogoStrip {...logos} />
+  <StatRow {...stats} />
+  <ComparisonTable {...comparison} />
+  <ReviewCards {...reviews} look="ticket" />
+  <CtaBanner {...cta} look="value" />
+  <FaqSection {...faq} />
+  <LandingFooter slot="footer" {...footer} />
+</BaseLayout>

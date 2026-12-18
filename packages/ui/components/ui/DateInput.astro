@@ -1,0 +1,57 @@
+---
+interface Props {
+  legend: string;
+  name: string;
+  dayLabel: string;
+  monthLabel: string;
+  yearLabel: string;
+  day?: string;
+  month?: string;
+  year?: string;
+  disabled?: boolean;
+}
+
+const {
+  legend,
+  name,
+  dayLabel,
+  monthLabel,
+  yearLabel,
+  day = "",
+  month = "",
+  year = "",
+  disabled = false,
+} = Astro.props;
+
+const field =
+  "h-21 rounded-sm border border-field-border bg-white px-6 text-base text-text hover:border-field-hover focus:border-field-hover focus:outline-4 focus:outline-offset-0 focus:outline-focus-ring-field disabled:border-transparent disabled:bg-muted disabled:hover:border-transparent";
+const parts = [
+  { id: "day", label: dayLabel, value: day, width: "w-36", max: 2 },
+  { id: "month", label: monthLabel, value: month, width: "w-36", max: 2 },
+  { id: "year", label: yearLabel, value: year, width: "w-57", max: 4 },
+];
+---
+
+<fieldset class="flex flex-col gap-1">
+  <legend class="mb-1 text-base text-black">{legend}</legend>
+  <div class="flex gap-7">
+    {
+      parts.map((part) => (
+        <div class="flex flex-col gap-2">
+          <label class="text-base text-text-hint" for={`${name}-${part.id}`}>
+            {part.label}
+          </label>
+          <input
+            class:list={[field, part.width]}
+            id={`${name}-${part.id}`}
+            name={`${name}-${part.id}`}
+            inputmode="numeric"
+            maxlength={part.max}
+            value={part.value}
+            disabled={disabled}
+          />
+        </div>
+      ))
+    }
+  </div>
+</fieldset>

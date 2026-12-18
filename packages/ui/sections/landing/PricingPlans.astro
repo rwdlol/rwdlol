@@ -1,0 +1,84 @@
+---
+import { Check } from "@rwdlol/icon";
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Plan {
+  name: string;
+  price: string;
+  period: string;
+  text?: string;
+  /** Text above the plan, like "Most popular". Also makes the plan big. */
+  badge?: string;
+  features: string[];
+  buttonLabel: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  intro?: string;
+  /** The switch above the plans. */
+  billing?: { monthly: string; yearly: string; discount: string };
+  plans: Plan[];
+}
+
+const { title, intro, billing, plans } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-medium text-headline">{title}</h2>
+      <span class="h-1 w-48 bg-border" aria-hidden="true"></span>
+      {intro && <p class="max-w-200 text-text-hint">{intro}</p>}
+    </div>
+
+    {
+      billing && (
+        <div class="relative mx-auto flex gap-2 rounded-full border-2 border-black bg-white p-2 text-small font-bold">
+          <span class="rounded-full bg-[#fff3a8] px-8 py-2">{billing.yearly}</span>
+          <span class="px-8 py-2">{billing.monthly}</span>
+          <span class="absolute -top-8 -right-12 rotate-6 rounded-sm bg-[#f4b5b5] px-3 text-tiny">
+            {billing.discount}
+          </span>
+        </div>
+      )
+    }
+
+    <ul class="grid items-end gap-6 laptop:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <li
+            class:list={[
+              "flex flex-col gap-8 rounded-lg bg-white p-12",
+              plan.badge
+                ? "border-2 border-primary pt-6 shadow-raised"
+                : "border border-border shadow-card",
+            ]}
+          >
+            {plan.badge && (
+              <p class="-mx-12 -mt-6 mb-2 rounded-t-md bg-primary px-12 py-2 text-center text-tiny font-bold text-white">
+                {plan.badge}
+              </p>
+            )}
+            <h3 class="text-base font-medium text-headline">{plan.name}</h3>
+            <p class="text-h1 font-medium text-headline">
+              {plan.price}
+              <span class="text-small font-normal text-text-hint">{plan.period}</span>
+            </p>
+            {plan.text && <p class="text-small text-text-hint">{plan.text}</p>}
+            <ul class="flex flex-col gap-4 rounded-md border border-border p-8 text-small text-text">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-4">
+                  <Check class="size-8 shrink-0 text-text-hint" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <ActionButton label={plan.buttonLabel} href={plan.href} variant={plan.badge ? "primary" : "secondary"} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

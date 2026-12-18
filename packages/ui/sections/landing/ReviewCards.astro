@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  /** "plain" is a grey card. "ticket" has a coloured star bar like on a pricing page. */
+  look?: "plain" | "ticket";
+  reviews: { text: string; name: string; place: string; stars?: number }[];
+  /** Read by screen readers, for example "5 of 5 stars". */
+  starsLabel: string;
+}
+
+const { title, look = "plain", reviews, starsLabel } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-medium text-headline">{title}</h2>
+      <span class="h-1 w-48 bg-border" aria-hidden="true"></span>
+    </div>
+
+    <ul class="grid gap-6 mobile:grid-cols-2 laptop:grid-cols-4">
+      {
+        reviews.map((review) => (
+          <li
+            class:list={[
+              "flex flex-col gap-6 rounded-lg p-10",
+              look === "plain" ? "bg-muted" : "border-2 border-black bg-white shadow-[3px_3px_0_#000]",
+            ]}
+          >
+            <p
+              class:list={[
+                "text-star",
+                look === "ticket" && "-m-10 mb-0 rounded-t-md bg-[#f4b5b5] p-6 text-black",
+              ]}
+              role="img"
+              aria-label={`${review.stars ?? 5} - ${starsLabel}`}
+            >
+              {"★".repeat(review.stars ?? 5)}
+            </p>
+            <p class="flex-1 text-small text-text">{review.text}</p>
+            <div class="flex items-center gap-4 border-t border-border pt-6">
+              <span class="size-16 rounded-full bg-white" aria-hidden="true"></span>
+              <p class="flex flex-col text-small font-medium text-headline">
+                {review.name}
+                <span class="font-normal text-text-hint">{review.place}</span>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

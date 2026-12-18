@@ -16,14 +16,14 @@ export interface BookComponent {
 
 /* Reads the files, so a new component shows up here by itself. */
 const files = import.meta.glob<AstroComponentFactory>(
-  "../ui/{components,sections,pages}/**/*.astro",
+  "../ui/{components,parts,sections,pages,webapp}/**/*.astro",
   {
     import: "default",
     eager: true,
   },
 );
 const sources = import.meta.glob<string>(
-  "../ui/{components,sections,pages}/**/*.astro",
+  "../ui/{components,parts,sections,pages,webapp}/**/*.astro",
   {
     query: "?raw",
     import: "default",
@@ -31,10 +31,11 @@ const sources = import.meta.glob<string>(
   },
 );
 
-export const groups = ["components", "sections", "pages"];
+export const groups = ["components", "parts", "sections", "pages", "webapp"];
 
 /** "landing-pages" and "LandingPages" both become "Landing pages". */
 export function toWords(name: string) {
+  if (name === "ui") return "UI";
   const words = name.replace(/([a-z])([A-Z])/g, "$1 $2").replaceAll("-", " ");
   return words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
 }

@@ -1,0 +1,53 @@
+---
+interface Props {
+  /** "single": one big quote. "cards": several quotes side by side. */
+  variant?: "single" | "cards";
+  title?: string;
+  /** Read by screen readers, for example "5 of 5 stars". */
+  starsLabel: string;
+  quotes: { text: string; name: string; role: string }[];
+}
+
+const { variant = "single", title, starsLabel, quotes } = Astro.props;
+const first = quotes[0];
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    {title && <h2 class="text-center text-h2 font-bold text-headline tablet:text-h1">{title}</h2>}
+
+    {
+      variant === "single" && first && (
+        <figure class="mx-auto flex max-w-300 flex-col items-center gap-8 text-center">
+          <p class="text-star" role="img" aria-label={starsLabel}>★★★★★</p>
+          <blockquote class="text-h3 font-medium leading-normal text-headline">“{first.text}”</blockquote>
+          <figcaption class="flex flex-col items-center gap-2">
+            <span class="size-24 rounded-full bg-muted" aria-hidden="true"></span>
+            <span class="font-bold text-headline">{first.name}</span>
+            <span class="text-small text-text">{first.role}</span>
+          </figcaption>
+        </figure>
+      )
+    }
+
+    {
+      variant === "cards" && (
+        <ul class="grid gap-8 tablet:grid-cols-3">
+          {quotes.map((quote) => (
+            <li class="flex flex-col gap-8 border border-border p-12">
+              <p class="text-star" role="img" aria-label={starsLabel}>★★★★★</p>
+              <p class="flex-1 text-base text-headline">“{quote.text}”</p>
+              <div class="flex items-center gap-6">
+                <span class="size-20 rounded-full bg-muted" aria-hidden="true"></span>
+                <p class="flex flex-col text-small">
+                  <span class="font-bold text-headline">{quote.name}</span>
+                  <span class="text-text">{quote.role}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>

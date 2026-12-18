@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  items: { title: string; text: string }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-medium text-headline">{title}</h2>
+      <span class="h-1 w-48 bg-border" aria-hidden="true"></span>
+    </div>
+    <ul class="grid gap-12 mobile:grid-cols-2 laptop:grid-cols-4">
+      {
+        items.map((item) => (
+          <li class="flex flex-col gap-4">
+            <span class="flex size-18 items-center justify-center rounded-full bg-muted font-bold text-text" aria-hidden="true">?</span>
+            <h3 class="text-base font-medium text-headline">{item.title}</h3>
+            <p class="text-small text-text-hint">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

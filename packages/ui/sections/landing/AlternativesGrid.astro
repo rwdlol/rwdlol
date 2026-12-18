@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  /** Each pair is shown as "left vs right". */
+  pairs: { left: string; right: string; href: string }[];
+  versus: string;
+}
+
+const { title, pairs, versus } = Astro.props;
+---
+
+<section class="px-16 py-12">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-10">
+    <h2 class="text-h3 font-bold text-black">{title}</h2>
+    <ul class="grid gap-6 tablet:grid-cols-2 laptop:grid-cols-3">
+      {pairs.map((pair) => (
+        <li>
+          <a
+            class="flex items-center justify-around gap-4 rounded-md bg-white px-8 py-8 text-base font-bold text-headline shadow-card hover:shadow-raised"
+            href={pair.href}
+          >
+            {pair.left}
+            <span class="text-small font-normal text-text-hint">{versus}</span>
+            <span class="text-navy">{pair.right}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

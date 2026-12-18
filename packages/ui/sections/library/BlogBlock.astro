@@ -1,0 +1,48 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  /** "cards": a picture on top of each post. "list": a short row for each post. */
+  variant?: "cards" | "list";
+  tagline?: string;
+  title: string;
+  text: string;
+  posts: { tag: string; title: string; text: string; author: string; date: string; readTime: string; href: string }[];
+  viewAll?: { label: string; href: string };
+}
+
+const { variant = "cards", tagline, title, text, posts, viewAll } = Astro.props;
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-24">
+    <div class="mx-auto flex max-w-300 flex-col items-center gap-4 text-center">
+      {tagline && <p class="text-small font-bold">{tagline}</p>}
+      <h2 class="text-h2 font-bold text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+
+    <ul class:list={["grid gap-16", variant === "cards" ? "tablet:grid-cols-3" : "gap-12"]}>
+      {
+        posts.map((post) => (
+          <li>
+            <a
+              class:list={["group flex gap-8", variant === "cards" ? "flex-col" : "flex-col tablet:flex-row tablet:items-center"]}
+              href={post.href}
+            >
+              <span class:list={["block bg-muted", variant === "cards" ? "aspect-[3/2] w-full" : "aspect-[3/2] w-full tablet:w-100"]} aria-hidden="true"></span>
+              <span class="flex flex-1 flex-col gap-4">
+                <span class="w-fit bg-muted px-4 py-1 text-small font-bold text-black">{post.tag}</span>
+                <span class="text-h4 font-bold text-headline group-hover:underline">{post.title}</span>
+                <span class="text-base text-text">{post.text}</span>
+                <span class="text-small text-text">{post.author} · {post.date} · {post.readTime}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {viewAll && <div class="flex justify-center"><ActionButton label={viewAll.label} href={viewAll.href} variant="secondary" /></div>}
+  </div>
+</section>

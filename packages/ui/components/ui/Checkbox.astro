@@ -1,0 +1,28 @@
+---
+import { Check } from "@rwdlol/icon";
+
+interface Props {
+  label: string;
+  name: string;
+  checked?: boolean;
+  disabled?: boolean;
+}
+
+const { label, name, checked = false, disabled = false } = Astro.props;
+---
+
+<label
+  class="flex cursor-pointer items-center gap-6 rounded-sm border-2 border-transparent bg-muted px-5 py-6 text-base text-black hover:bg-muted-hover active:bg-muted-active has-checked:border-primary has-checked:bg-white has-focus-visible:border-primary has-focus-visible:outline-4 has-focus-visible:outline-focus-ring-field has-disabled:cursor-default has-disabled:bg-muted has-disabled:text-disabled"
+>
+  <span class="relative flex size-8 shrink-0 items-center justify-center">
+    <input
+      class="peer size-8 appearance-none rounded-sm border-2 border-field-hover checked:border-mark checked:bg-mark disabled:border-[#b9b9b9] disabled:checked:border-disabled disabled:checked:bg-disabled"
+      type="checkbox"
+      name={name}
+      checked={checked}
+      disabled={disabled}
+    />
+    <Check class="pointer-events-none absolute hidden size-6 text-white peer-checked:block" />
+  </span>
+  {label}
+</label>

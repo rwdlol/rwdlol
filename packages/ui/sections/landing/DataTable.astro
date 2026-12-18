@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+  columns: string[];
+  rows: string[][];
+  /** Text of the link in the last column of each row. */
+  actionLabel?: string;
+}
+
+const { title, text, columns, rows, actionLabel } = Astro.props;
+---
+
+<section class="px-16 py-12">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-8 rounded-md bg-white p-12 shadow-card">
+    <div class="flex flex-col gap-2">
+      <h2 class="text-h3 font-bold text-black">{title}</h2>
+      {text && <p class="text-small text-text-hint">{text}</p>}
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-start text-small">
+        <thead>
+          <tr class="border-b border-border text-tiny text-text-hint">
+            {columns.map((column) => <th scope="col" class="px-4 py-4 text-start font-medium">{column}</th>)}
+            {actionLabel && <td></td>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-border even:bg-muted/50">
+              {row.map((cell, index) => (
+                <td class:list={["px-4 py-5", index === 0 && "font-medium text-primary"]}>{cell}</td>
+              ))}
+              {actionLabel && <td class="px-4 py-5"><a class="text-primary underline" href="#">{actionLabel}</a></td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  stats: { value: string; label: string }[];
+}
+
+const { stats } = Astro.props;
+---
+
+<section class="px-16 py-16">
+  <dl class="mx-auto flex w-full max-w-desktop flex-wrap justify-between gap-12">
+    {
+      stats.map((stat) => (
+        <div class="flex flex-col gap-1">
+          <dd class="order-first text-h1 font-medium text-headline">{stat.value}</dd>
+          <dt class="text-small text-text-hint">{stat.label}</dt>
+        </div>
+      ))
+    }
+  </dl>
+</section>

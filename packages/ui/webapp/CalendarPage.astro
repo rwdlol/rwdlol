@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../pages/BaseLayout.astro";
+import AppNav from "./parts/AppNav.astro";
+import CalendarMonth from "./parts/CalendarMonth.astro";
+
+interface Props {
+  title: string;
+  nav: ComponentProps<typeof AppNav>;
+  month: ComponentProps<typeof CalendarMonth>;
+}
+
+const { title, nav, month } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="flex min-h-dvh flex-col gap-5 bg-white p-5">
+    <AppNav {...nav} />
+    <CalendarMonth {...month} />
+  </div>
+</BaseLayout>

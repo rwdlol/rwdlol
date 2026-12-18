@@ -1,0 +1,30 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  title: string;
+  text?: string;
+  buttons: { label: string; href: string; variant?: "primary" | "secondary" | "dark" }[];
+  /** "box" is a grey box, "value" is the yellow call-to-value bar. */
+  look?: "box" | "value";
+}
+
+const { title, text, buttons, look = "box" } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div
+    class:list={[
+      "mx-auto flex w-full max-w-desktop flex-col gap-8 p-16 tablet:p-24",
+      look === "box" ? "rounded-lg bg-muted" : "items-center border-2 border-black bg-[#fbfbb9] text-center shadow-[3px_3px_0_#000]",
+    ]}
+  >
+    <h2 class="text-h2 font-medium text-headline">{title}</h2>
+    {text && <p class="max-w-200 text-text-hint">{text}</p>}
+    <div class="flex flex-wrap gap-6">
+      {buttons.map((button) => (
+        <ActionButton label={button.label} href={button.href} variant={button.variant ?? "dark"} />
+      ))}
+    </div>
+  </div>
+</section>

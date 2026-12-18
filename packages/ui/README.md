@@ -8,18 +8,17 @@ in `Default`, and "Your page" in an empty `DeviceMockup`.
 
 ## Folders
 
+The folders are the same as in `need-to-create/`, where the design pictures are.
+
 ```
 packages/ui/
-  components/   small parts: Button, Input, Card, ...
-  sections/     big parts of a page: Header, Hero, Footer, Form
-  pages/        page layouts
-  parts/        small pieces used inside other components
+  components/   small parts: ui/ (Button, Input, Radio, ...), dialog/ (CouponDialog, ProductPicks), FaqList
+  parts/        pieces of a page: ServiceHeader, ShareBar, SiteFooter
+  sections/     big blocks: SearchCategories, TeamMember, ProjectDetails, landing/ (Hero, Pricing, ...)
+  pages/        page layouts: BaseLayout, landing/ (SaaS, App, Pricing, ProviderReview)
+  webapp/       the to-do and calendar screens, with their own parts/
   index.ts      the list of everything
 ```
-
-The package is empty on purpose. The first version is saved in `backup/ui/`
-(Default, Header, Footer, Hero, Card, Accordion, Form, the page layouts and more), so you can look at it
-while you write your own components one by one.
 
 ## New component
 

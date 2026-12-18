@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  items: { title: string; text: string }[];
+  /** Makes the first card wide, like on an app page. */
+  highlightFirst?: boolean;
+}
+
+const { title, intro, items, highlightFirst = false } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-medium text-headline">{title}</h2>
+      <span class="h-1 w-48 bg-border" aria-hidden="true"></span>
+      {intro && <p class="max-w-200 text-text-hint">{intro}</p>}
+    </div>
+
+    <ul class="grid gap-6 tablet:grid-cols-2">
+      {
+        items.map((item, index) => (
+          <li
+            class:list={[
+              "flex min-h-100 flex-col gap-4 rounded-lg bg-muted p-12",
+              highlightFirst && index === 0 && "tablet:col-span-2 tablet:min-h-130",
+            ]}
+          >
+            <h3 class="text-h4 font-medium text-headline">{item.title}</h3>
+            <p class="max-w-160 text-small text-text-hint">{item.text}</p>
+            <span class="mt-auto h-40 w-full max-w-120 self-end rounded-t-md bg-white" aria-hidden="true"></span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

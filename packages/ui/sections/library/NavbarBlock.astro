@@ -1,0 +1,40 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+import { Menu } from "@rwdlol/icon";
+
+interface Props {
+  /** "simple": logo left, links next to it. "centered": links in the middle. "stacked": logo above the links. */
+  variant?: "simple" | "centered" | "stacked";
+  logo: string;
+  links: { label: string; href: string }[];
+  buttons?: { label: string; href: string; variant?: "primary" | "secondary" | "dark" }[];
+  menuLabel: string;
+}
+
+const { variant = "simple", logo, links, buttons = [], menuLabel } = Astro.props;
+---
+
+<header class="border-b border-border bg-white px-16">
+  <div
+    class:list={[
+      "mx-auto flex w-full max-w-desktop items-center gap-16 py-8",
+      variant === "stacked" ? "flex-col" : "justify-between",
+    ]}
+  >
+    <a class="text-h4 font-bold text-black" href="/">{logo}</a>
+
+    <nav class:list={["hidden tablet:block", variant === "simple" && "flex-1 ps-16"]} aria-label={menuLabel}>
+      <ul class="flex items-center gap-12 text-base text-black">
+        {links.map((link) => <li><a class="hover:underline" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 tablet:flex">
+      {buttons.map((button) => (
+        <ActionButton label={button.label} href={button.href} variant={button.variant ?? "dark"} />
+      ))}
+    </div>
+
+    <button class="tablet:hidden" type="button" aria-label={menuLabel}><Menu class="size-12" /></button>
+  </div>
+</header>

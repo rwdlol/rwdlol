@@ -1,0 +1,101 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+import { Location } from "@rwdlol/icon";
+
+interface Props {
+  breadcrumbs: { label: string; href: string }[];
+  name: string;
+  subtitle: string;
+  intro: string;
+  score: string;
+  /** Read by screen readers, for example "5 of 5 stars". */
+  starsLabel: string;
+  basedOn: string;
+  pricingTitle: string;
+  pricing: { label: string; range: string }[];
+  locationsTitle: string;
+  locations: string[];
+  buttonLabel: string;
+  href: string;
+  couponsLabel: string;
+  couponsCount: number;
+}
+
+const {
+  breadcrumbs,
+  name,
+  subtitle,
+  intro,
+  score,
+  starsLabel,
+  basedOn,
+  pricingTitle,
+  pricing,
+  locationsTitle,
+  locations,
+  buttonLabel,
+  href,
+  couponsLabel,
+  couponsCount,
+} = Astro.props;
+---
+
+<section class="px-16 py-12">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-12">
+    <nav aria-label="breadcrumb">
+      <ol class="flex gap-2 text-tiny text-text-hint">
+        {breadcrumbs.map((item, index) => (
+          <li>
+            {index > 0 && <span aria-hidden="true"> / </span>}
+            <a class="hover:underline" href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="flex items-center gap-12">
+      <span class="flex size-40 shrink-0 items-center justify-center rounded-md border border-border bg-white text-h4 font-bold text-navy" aria-hidden="true">
+        {name.charAt(0)}
+      </span>
+      <div class="flex flex-col gap-2">
+        <h1 class="text-h1 font-bold text-black">{name}</h1>
+        <p class="text-text-hint">{subtitle}</p>
+      </div>
+    </div>
+    <p class="max-w-wide text-small text-text">{intro}</p>
+
+    <div class="grid gap-12 rounded-md bg-white p-12 shadow-card laptop:grid-cols-[1fr_2fr_2fr_1fr] laptop:items-center">
+      <div class="flex flex-col items-center gap-2 text-center">
+        <p class="text-h1 font-bold text-black">{score}</p>
+        <p class="text-star" role="img" aria-label={starsLabel}>★★★★★</p>
+        <p class="text-tiny text-primary">{basedOn}</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="text-tiny text-text-hint">{pricingTitle}</p>
+        <dl class="flex flex-col gap-2 text-small">
+          {pricing.map((item) => (
+            <div class="flex justify-between gap-6">
+              <dt>{item.label}</dt>
+              <dd class="font-bold text-black">{item.range}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="text-tiny text-text-hint">{locationsTitle}</p>
+        <ul class="grid grid-cols-2 gap-2 text-small">
+          {locations.map((place) => (
+            <li class="flex items-center gap-2"><Location class="size-8 text-primary" />{place}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <ActionButton label={buttonLabel} href={href} variant="primary" />
+        <p class="flex items-center gap-2 text-small">
+          {couponsLabel}
+          <span class="rounded-full bg-success px-4 text-tiny font-bold text-white">{couponsCount}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

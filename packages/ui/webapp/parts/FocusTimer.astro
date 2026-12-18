@@ -1,0 +1,37 @@
+---
+interface Props {
+  modes: string[];
+  /** Which mode is on now. Counts from 0. */
+  activeMode?: number;
+  time: string;
+  /** Buttons that add time, like "+5 min". */
+  additions: string[];
+  startLabel: string;
+}
+
+const { modes, activeMode = 0, time, additions, startLabel } = Astro.props;
+---
+
+<section class="flex h-full items-center justify-center border border-black bg-white p-12 text-black">
+  <div class="flex w-114 flex-col items-center gap-11">
+    <div class="flex w-full text-small" role="tablist">
+      {
+        modes.map((mode, index) => (
+          <button
+            class:list={["h-17 px-4", index === activeMode ? "bg-black text-white" : "hover:underline"]}
+            role="tab"
+            aria-selected={index === activeMode}
+            type="button"
+          >
+            {mode}
+          </button>
+        ))
+      }
+    </div>
+    <p class="w-full border-b-4 border-black pb-12 text-center text-[70rem] leading-none" role="timer">{time}</p>
+    <ul class="flex w-full justify-between text-small">
+      {additions.map((label) => <li><button class="hover:underline" type="button">{label}</button></li>)}
+    </ul>
+    <button class="h-17 bg-black px-4 text-small text-white" type="button">{startLabel}</button>
+  </div>
+</section>

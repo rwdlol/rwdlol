@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+  logos: string[];
+}
+
+const { label, logos } = Astro.props;
+---
+
+<section class="px-16 py-16">
+  <div class="mx-auto flex w-full max-w-desktop flex-col items-center gap-10 tablet:flex-row tablet:justify-between">
+    {label && <p class="max-w-100 text-tiny text-text uppercase">{label}</p>}
+    <ul class="flex flex-1 flex-wrap items-center justify-around gap-10">
+      {logos.map((logo) => <li class="text-h4 font-bold text-disabled">{logo}</li>)}
+    </ul>
+  </div>
+</section>

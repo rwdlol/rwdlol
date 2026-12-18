@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  items: { label: string; href: string; current?: boolean }[];
+  focusLabel: string;
+  focusHref: string;
+}
+
+const { label, items, focusLabel, focusHref } = Astro.props;
+---
+
+<header class="flex items-center justify-between border border-black bg-white p-[7px]">
+  <nav aria-label={label}>
+    <ul class="flex items-center text-small">
+      {
+        items.map((item) => (
+          <li>
+            <a
+              class:list={["flex h-15 items-center px-4", item.current ? "bg-black text-white" : "text-black hover:underline"]}
+              href={item.href}
+              aria-current={item.current ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a class="flex h-15 items-center gap-2 bg-black px-4 text-small text-white" href={focusHref}>
+    <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="5" height="7" rx="1" /><rect x="16" y="14" width="5" height="7" rx="1" />
+    </svg>
+    {focusLabel}
+  </a>
+</header>

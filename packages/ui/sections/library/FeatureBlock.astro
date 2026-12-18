@@ -1,0 +1,54 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  /** "columns": cards side by side. "image-left" and "image-right": a picture and a list. "steps": numbered steps. */
+  variant?: "columns" | "image-left" | "image-right" | "steps";
+  tagline?: string;
+  title: string;
+  text?: string;
+  items: { title: string; text: string }[];
+  button?: { label: string; href: string };
+}
+
+const { variant = "columns", tagline, title, text, items, button } = Astro.props;
+const withImage = variant === "image-left" || variant === "image-right";
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-24">
+    <div class:list={["flex max-w-300 flex-col gap-6", !withImage && "mx-auto items-center text-center"]}>
+      {tagline && <p class="text-small font-bold">{tagline}</p>}
+      <h2 class="text-h2 font-bold leading-tight text-headline tablet:text-h1">{title}</h2>
+      {text && <p class="text-lead text-text">{text}</p>}
+    </div>
+
+    <div class:list={["grid gap-16", withImage && "tablet:grid-cols-2 tablet:items-center"]}>
+      {
+        withImage && (
+          <div class:list={["aspect-[4/3] w-full bg-muted", variant === "image-right" && "tablet:order-last"]}>
+            <slot />
+          </div>
+        )
+      }
+      <ul class:list={["grid gap-12", variant === "columns" && "tablet:grid-cols-3"]}>
+        {
+          items.map((item, index) => (
+            <li class="flex flex-col gap-4">
+              <span
+                class="flex size-18 items-center justify-center rounded-full bg-muted text-h4 font-bold text-black"
+                aria-hidden="true"
+              >
+                {variant === "steps" ? index + 1 : "•"}
+              </span>
+              <h3 class="text-h4 font-bold text-headline">{item.title}</h3>
+              <p class="text-base text-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {button && <div class:list={[!withImage && "flex justify-center"]}><ActionButton label={button.label} href={button.href} variant="secondary" /></div>}
+  </div>
+</section>

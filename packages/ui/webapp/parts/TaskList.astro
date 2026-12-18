@@ -1,0 +1,65 @@
+---
+import { ChevronLeft, ChevronRight, Edit, Plus, Trash } from "@rwdlol/icon";
+
+interface Props {
+  heading: string;
+  tasks: { label: string; done?: boolean; selected?: boolean }[];
+  addLabel: string;
+  editLabel: string;
+  deleteLabel: string;
+  /** With both labels the list shows the arrows to go to another day. */
+  previousLabel?: string;
+  nextLabel?: string;
+}
+
+const { heading, tasks, addLabel, editLabel, deleteLabel, previousLabel, nextLabel } = Astro.props;
+---
+
+<section class="flex min-h-full flex-col border border-black bg-white p-[9px] text-black" aria-label={heading}>
+  <div class="flex h-14 items-center justify-between text-small">
+    <h2 class="text-small font-normal text-black">{heading}</h2>
+    {
+      previousLabel && nextLabel && (
+        <div class="flex gap-4">
+          <button type="button" aria-label={previousLabel}><ChevronLeft class="size-8" /></button>
+          <button type="button" aria-label={nextLabel}><ChevronRight class="size-8" /></button>
+        </div>
+      )
+    }
+  </div>
+
+  <ul class="flex flex-col gap-1 pt-0">
+    {
+      tasks.map((task) => (
+        <li
+          class:list={[
+            "flex h-17 items-center gap-4 px-4 text-small",
+            task.selected ? "bg-black text-white" : "text-black",
+          ]}
+        >
+          <span
+            class:list={[
+              "size-6 shrink-0 border",
+              task.done ? "border-black bg-black" : task.selected ? "border-white" : "border-black",
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span class:list={["flex-1", task.done && "line-through"]}>{task.label}</span>
+          {
+            task.selected && (
+              <>
+                <button type="button" aria-label={editLabel}><Edit class="size-7" /></button>
+                <button type="button" aria-label={deleteLabel}><Trash class="size-7" /></button>
+              </>
+            )
+          }
+        </li>
+      ))
+    }
+  </ul>
+
+  <button class="mt-5 flex h-17 items-center justify-center gap-3 border border-black text-small hover:bg-muted" type="button">
+    <Plus class="size-8" />
+    {addLabel}
+  </button>
+</section>

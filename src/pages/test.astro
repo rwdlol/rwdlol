@@ -1,103 +1,125 @@
 ---
+import "../styles/global.css";
+import { BaseLayout } from "@rwdlol/ui";
 ---
 
-<!doctype html>
-<html lang="en" dir="ltr" class="antialiased">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="description" content="test" />
-    <meta name="Generator" content={Astro.generator} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Home</title>
-  </head>
-  <body tabindex="-1">
-    <div class="page-top">
-      <header class="main">
-        <div class="container">
-          <a class="logo" href="/" title="">
-            <img alt="rwdlol logo" src="/logo.svg" width="184" height="47" />
-          </a>
-        </div>
-      </header>
+<BaseLayout title="Home" description="test">
+  <header
+    slot="header"
+    class="block bg-white text-foreground border border-black"
+  >
+    <div class="p-4 flex items-center justify-between w-full max-w-desktop mx-auto">
+      <a href="/" title="">
+        <img alt="rwdlol logo" src="/logo.svg" class="w-full h-auto max-w-80" />
+      </a>
+
+      <nav role="navigation">
+        <ul class="flex items-center gap-2">
+          <li>
+            <a href="#">Home</a>
+          </li>
+          <li>
+            <a href="#">About</a>
+          </li>
+          <li>
+            <a href="#">Book</a>
+          </li>
+        </ul>
+      </nav>
     </div>
-
-    <div class="dialog-off-canvas-main-canvas">
-      <div class="page">
-        <div class="all">
-          <div class="inner">
-            <div class="top">
-              <div class="container">
-                <div class="field-top"></div>
-              </div>
-            </div>
-
-            <main class="main">
-              <section class="container">
-                <div class="field-main"></div>
-              </section>
-            </main>
-          </div>
-        </div>
-
-        <button
-          class="scroll-to-top"
-          aria-label="Zurück zum Seitenanfang"
-          style="opacity: 0;"
-        >
-          <span class="emoji emoji-angle-up">∧</span>
-        </button>
-        <footer class="main">
-          <div class="container">
-            <section class="field-footer">
-              <div
-                class="paragraph-content-section background-none layout-wide has-divider"
-                data-level="+1"
-              >
-                <div class="inner-paragraph"></div>
-                <div class="inner-paragraph"></div>
-                <div class="inner-paragraph"></div>
-              </div>
-            </section>
-          </div>
-        </footer>
-      </div>
-    </div>
-
-    <aside class="autoprivacy" inert="" style="display: none;">
-      <div class="autoprivacy-container" data-nosnippet="">
-        <div class="autoprivacy-focus" tabindex="-1">
-          <h1>Datenschutzeinstellungen</h1>
+  </header>
+  <Fragment slot="hero">hero come here</Fragment>
+  content come here
+  <button
+    slot="scroll-to-top"
+    class="opacity-100 fixed bottom-10 right-10 bg-warning p-5 border border-black"
+    aria-label="scroll to top"
+  >
+    scroll to top
+  </button>
+  <footer slot="footer" class="block bg-white pt-40 pb-20">
+    <section class="block w-full">
+      <div class="flex items-center justify-between w-full mx-auto max-w-desktop p-5">
+        <div class="flex flex-col gap-5 w-full">
+          <h1>Logo</h1>
           <p>
-            Wir nutzen auf dieser Website den datenschutzfreundlichen
-            Analysedienst „Plausible“, um die Nutzung unseres Online-Angebots
-            besser zu verstehen. Dabei werden keine Cookies gesetzt und laut
-            Anbieter keine personenbezogenen Daten gespeichert. Ihre IP-Adresse
-            wird anonymisiert verarbeitet und nicht dauerhaft gespeichert. Sie
-            können der Einbindung dennoch jederzeit widersprechen. Weitere
-            Informationen finden Sie in unseren Datenschutzhinweisen.
+            <strong>Address</strong>
+            <br />
+            Level 1, 12 Sample St, Sydnex NSW 2000
+          </p>
+          <p>
+            <strong>Contact</strong>
+            <br />
+            <a href="mailto:info@rwd.lol">info@rwd.lol</a>
           </p>
         </div>
-
-        <div class="button-wrapper">
-          <button class="button save hide" tabindex="0">
-            Speichern
-          </button>
-          <button class="button cancel hide" tabindex="0">
-            Abbrechen
-          </button>
-          <button class="button accept" tabindex="0">
-            Einverstanden
-          </button>
-          <button class="button deny" tabindex="0">
-            Weiter ohne Zusatzdienste
-          </button>
-          <a target="_blank" class="button privacy" href="/datenschutz">
-            Datenschutzhinweise
-          </a>
+        <div class="flex justify-end gap-60 w-full">
+          <ul class="flex flex-col gap-5">
+            {["One", "Two", "Three", "Four", "Five"].map((i) => (
+              <li>
+                <a href="#">Link {i}</a>
+              </li>
+            ))}
+          </ul>
+          <ul class="flex flex-col gap-5">
+            {["Six", "Seven", "Eight", "Nine", "Ten"].map((i) => (
+              <li>
+                <a href="#">Link {i}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </aside>
-  </body>
-</html>
+      <div class="flex items-center justify-between w-full mx-auto max-w-desktop p-5">
+        <p>@ 2027 RWDLOL. All rights reserved.</p>
+        <nav>
+          <ul class="flex items-center gap-5">
+            <li>
+              <a href="#">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="#">Terms of Service</a>
+            </li>
+            <li>
+              <a href="#">Cookies Settings</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </footer>
+  <aside slot="body-end" id="autoprivacy" inert class="hidden">
+    <div class="autoprivacy-container" data-nosnippet="">
+      <div class="autoprivacy-focus" tabindex="-1">
+        <h1>Datenschutzeinstellungen</h1>
+        <p>
+          Wir nutzen auf dieser Website den datenschutzfreundlichen
+          Analysedienst „Plausible“, um die Nutzung unseres Online-Angebots
+          besser zu verstehen. Dabei werden keine Cookies gesetzt und laut
+          Anbieter keine personenbezogenen Daten gespeichert. Ihre IP-Adresse
+          wird anonymisiert verarbeitet und nicht dauerhaft gespeichert. Sie
+          können der Einbindung dennoch jederzeit widersprechen. Weitere
+          Informationen finden Sie in unseren Datenschutzhinweisen.
+        </p>
+      </div>
+
+      <div class="button-wrapper">
+        <button class="button save hide" tabindex="0">
+          Speichern
+        </button>
+        <button class="button cancel hide" tabindex="0">
+          Abbrechen
+        </button>
+        <button class="button accept" tabindex="0">
+          Einverstanden
+        </button>
+        <button class="button deny" tabindex="0">
+          Weiter ohne Zusatzdienste
+        </button>
+        <a target="_blank" class="button privacy" href="/datenschutz">
+          Datenschutzhinweise
+        </a>
+      </div>
+    </div>
+  </aside>
+</BaseLayout>

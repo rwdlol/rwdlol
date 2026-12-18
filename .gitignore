@@ -6,8 +6,5 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *storybook.log
-storybook-static
-.env
-.env.production
 .DS_Store
 .idea/

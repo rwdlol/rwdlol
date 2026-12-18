@@ -1,0 +1,42 @@
+---
+import { Check } from "@rwdlol/icon";
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  plans: { name: string; price: string; period: string; text: string; features: string[]; buttonLabel: string; href: string }[];
+}
+
+const { title, text, plans } = Astro.props;
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-24">
+    <div class="mx-auto flex max-w-300 flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-bold text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+    <ul class="grid gap-8 tablet:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <li class="flex flex-col gap-8 border border-black p-12">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-h4 font-bold text-headline">{plan.name}</h3>
+              <p class="text-small text-text">{plan.text}</p>
+            </div>
+            <p class="text-title font-bold text-headline">
+              {plan.price}<span class="text-base font-normal text-text">{plan.period}</span>
+            </p>
+            <ul class="flex flex-col gap-4 border-t border-border pt-8 text-base">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-4"><Check class="size-10 shrink-0" />{feature}</li>
+              ))}
+            </ul>
+            <ActionButton label={plan.buttonLabel} href={plan.href} variant="dark" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

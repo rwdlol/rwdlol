@@ -1,0 +1,40 @@
+---
+interface Props {
+  /** "cards": picture, name and text. "compact": a small picture next to the name. */
+  variant?: "cards" | "compact";
+  tagline?: string;
+  title: string;
+  text: string;
+  members: { name: string; role: string; text: string; imageSrc?: string }[];
+}
+
+const { variant = "cards", tagline, title, text, members } = Astro.props;
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-24">
+    <div class="mx-auto flex max-w-300 flex-col items-center gap-4 text-center">
+      {tagline && <p class="text-small font-bold">{tagline}</p>}
+      <h2 class="text-h2 font-bold text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+    <ul class:list={["grid gap-12", variant === "cards" ? "tablet:grid-cols-4" : "tablet:grid-cols-2"]}>
+      {
+        members.map((member) => (
+          <li class:list={["flex gap-6", variant === "cards" ? "flex-col" : "items-center"]}>
+            {member.imageSrc ? (
+              <img class:list={["object-cover", variant === "cards" ? "aspect-square w-full" : "size-40 rounded-full"]} src={member.imageSrc} alt="" />
+            ) : (
+              <span class:list={["block bg-muted", variant === "cards" ? "aspect-square w-full" : "size-40 shrink-0 rounded-full"]} aria-hidden="true"></span>
+            )}
+            <div class="flex flex-col gap-1">
+              <h3 class="text-h4 font-bold text-headline">{member.name}</h3>
+              <p class="text-base font-medium text-black">{member.role}</p>
+              {variant === "cards" && <p class="text-base text-text">{member.text}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

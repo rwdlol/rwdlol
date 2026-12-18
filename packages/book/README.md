@@ -3,6 +3,7 @@
 A small component book for `@rwdlol/ui`. It shows every component, its settings (types) and an example.
 The book frame is plain HTML and does not use any component of `@rwdlol/ui`, so it works while `@rwdlol/ui` is empty.
 The first version of the book is saved in `backup/book/`.
+The book frame has its own spacing unit of 4px (`--spacing` on the body), so it looks the same whatever your `global.css` says.
 The Foundation pages show the design tokens (breakpoints, colour, shadow, spacing, typography)
 and the visual assets (favicon, icons, logo).
 

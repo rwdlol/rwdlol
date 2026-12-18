@@ -1,0 +1,32 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  /** "centered" in the middle, "split" with the text left and the buttons right. */
+  variant?: "centered" | "split";
+  title: string;
+  text: string;
+  buttons: { label: string; href: string; variant?: "primary" | "secondary" | "dark" }[];
+}
+
+const { variant = "centered", title, text, buttons } = Astro.props;
+---
+
+<section class="bg-white px-16 py-48">
+  <div
+    class:list={[
+      "mx-auto flex w-full max-w-desktop gap-16",
+      variant === "split" ? "flex-col tablet:flex-row tablet:items-center tablet:justify-between" : "flex-col items-center text-center",
+    ]}
+  >
+    <div class="flex max-w-300 flex-col gap-4">
+      <h2 class="text-h2 font-bold leading-tight text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      {buttons.map((button) => (
+        <ActionButton label={button.label} href={button.href} variant={button.variant ?? "dark"} />
+      ))}
+    </div>
+  </div>
+</section>

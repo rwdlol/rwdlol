@@ -1,0 +1,121 @@
+---
+import { ExternalLink } from "@rwdlol/icon";
+
+interface FooterLink {
+  label: string;
+  href: string;
+  /** Shows the "opens in a new tab" icon. */
+  external?: boolean;
+}
+
+interface Props {
+  siteName: string;
+  /** Link lists on the left side. */
+  columns: FooterLink[][];
+  reachTitle: string;
+  social: { label: string; href: string }[];
+  contactLinks: FooterLink[];
+  copyright: string;
+  legalLinks: FooterLink[];
+  /** Small logos at the bottom right, like "Made with" and "Built by". */
+  credits?: { title: string; name: string }[];
+}
+
+const {
+  siteName,
+  columns,
+  reachTitle,
+  social,
+  contactLinks,
+  copyright,
+  legalLinks,
+  credits = [],
+} = Astro.props;
+---
+
+<footer class="bg-footer text-white">
+  <div class="mx-auto flex w-full max-w-laptop flex-col gap-24 px-16 py-24 laptop:px-24">
+    <div class="flex flex-col gap-24 laptop:flex-row laptop:justify-between">
+      <div class="flex flex-1 flex-col gap-16">
+        <p class="text-h3 font-bold">{siteName}</p>
+        <div class="grid gap-16 tablet:grid-cols-2">
+          {
+            columns.map((links) => (
+              <ul class="flex flex-col gap-10 text-small">
+                {links.map((link) => (
+                  <li>
+                    <a class="inline-flex items-center gap-2 hover:underline" href={link.href}>
+                      {link.label}
+                      {link.external && <ExternalLink class="size-8" />}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-10 laptop:w-200">
+        <p class="text-small font-medium">{reachTitle}</p>
+        <ul class="flex flex-wrap gap-8">
+          {
+            social.map((item) => (
+              <li>
+                <a
+                  class="flex size-16 items-center justify-center rounded-full bg-white text-small font-bold text-dark"
+                  href={item.href}
+                  aria-label={item.label}
+                >
+                  {item.label.charAt(0)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="flex flex-col gap-6 text-small">
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a class="inline-flex items-center gap-2 hover:underline" href={link.href}>
+                  {link.label}
+                  {link.external && <ExternalLink class="size-8" />}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-12 laptop:flex-row laptop:items-end laptop:justify-between">
+      <div class="flex flex-col gap-6 text-small">
+        <p class="text-dark-text">{copyright}</p>
+        <ul class="flex flex-wrap gap-12">
+          {
+            legalLinks.map((link) => (
+              <li>
+                <a class="inline-flex items-center gap-2 hover:underline" href={link.href}>
+                  {link.label}
+                  {link.external && <ExternalLink class="size-8" />}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        credits.length > 0 && (
+          <ul class="flex gap-24 laptop:w-200">
+            {credits.map((credit) => (
+              <li class="flex flex-col gap-4 text-small">
+                {credit.title}
+                <span class="text-h4 font-bold">{credit.name}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</footer>

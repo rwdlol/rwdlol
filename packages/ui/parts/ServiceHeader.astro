@@ -1,0 +1,118 @@
+---
+import { ChevronLeft, Menu, Warning } from "@rwdlol/icon";
+
+interface Props {
+  siteName: string;
+  /** The name of the office, under the site name. */
+  agency: string;
+  topLinks: { label: string; href: string }[];
+  userName?: string;
+  /** How many new messages. 0 hides the red dot. */
+  notifications?: number;
+  navigation: { label: string; href: string; current?: boolean }[];
+  menuLabel: string;
+  alert?: { tone: "error" | "warning"; text: string };
+  backLabel: string;
+  backHref: string;
+  title: string;
+  text?: string;
+}
+
+const {
+  siteName,
+  agency,
+  topLinks,
+  userName,
+  notifications = 0,
+  navigation,
+  menuLabel,
+  alert,
+  backLabel,
+  backHref,
+  title,
+  text,
+} = Astro.props;
+---
+
+<header class="bg-white text-black">
+  <div class="bg-dark text-white">
+    <div
+      class="mx-auto flex w-full max-w-laptop items-center justify-between px-16 py-10 tablet:border-b tablet:border-dark-border"
+    >
+      <a class="text-lead font-medium" href="/">{siteName}</a>
+
+      <div class="hidden items-center gap-12 text-small tablet:flex">
+        {topLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        {userName && <span>{userName}</span>}
+        {
+          notifications > 0 && (
+            <span class="flex size-12 items-center justify-center rounded-full bg-[#e53935] text-tiny">
+              {notifications}
+            </span>
+          )
+        }
+      </div>
+
+      <button class="relative tablet:hidden" type="button" aria-label={menuLabel}>
+        <Menu class="size-14" />
+        {
+          notifications > 0 && (
+            <span class="absolute -top-1 -right-1 size-5 rounded-full bg-[#e53935]" />
+          )
+        }
+      </button>
+    </div>
+
+    <div
+      class="mx-auto hidden w-full max-w-laptop items-end justify-between gap-16 px-16 pt-10 tablet:flex"
+    >
+      <p class="max-w-140 pb-10 text-lead leading-tight">{agency}</p>
+      <nav aria-label={menuLabel}>
+        <ul class="flex gap-12 text-lead">
+          {
+            navigation.map((item) => (
+              <li>
+                <a
+                  class:list={[
+                    "block pb-10",
+                    item.current ? "font-medium text-white" : "text-dark-text",
+                  ]}
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {
+    alert && (
+      <p
+        role="status"
+        class:list={[
+          "flex items-center gap-8 px-16 py-12 text-lead",
+          alert.tone === "error" ? "bg-alert-red text-white" : "bg-warning text-black",
+        ]}
+      >
+        <span class="mx-auto flex w-full max-w-laptop items-center gap-8">
+          <Warning class="size-16 shrink-0" />
+          {alert.text}
+        </span>
+      </p>
+    )
+  }
+
+  <div class="mx-auto flex w-full max-w-laptop flex-col gap-10 px-16 py-16 tablet:px-40">
+    <a class="flex items-center gap-4 text-lead text-text-hint" href={backHref}>
+      <ChevronLeft class="size-10" />
+      {backLabel}
+    </a>
+    <h1 class="text-h1 leading-tight tablet:text-title">{title}</h1>
+    {text && <p class="max-w-wide text-lead">{text}</p>}
+  </div>
+</header>

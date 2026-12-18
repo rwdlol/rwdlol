@@ -1,0 +1,72 @@
+---
+import { ChevronDown } from "@rwdlol/icon";
+
+interface Pick {
+  /** Short text on the colored logo box. */
+  logo: string;
+  logoColor?: string;
+  tagline: string;
+  name: string;
+  /** "Available at" is written by you, in your language. */
+  availability: string;
+  buttonLabel: string;
+  href: string;
+  expandLabel: string;
+  /** Text shown when the row is opened. */
+  details?: string;
+}
+
+interface Props {
+  title: string;
+  picks: Pick[];
+}
+
+const { title, picks } = Astro.props;
+---
+
+<section class="w-full max-w-desktop">
+  <h2
+    class="border-b border-border pb-4 text-h4 font-bold text-black uppercase before:mb-4 before:block before:h-2 before:w-48 before:bg-black"
+  >
+    {title}
+  </h2>
+
+  <ul class="flex flex-col">
+    {
+      picks.map((pick) => (
+        <li class="flex flex-col gap-6 py-10">
+          <div class="flex flex-col items-center gap-8 tablet:flex-row">
+            <p
+              class="flex h-44 w-74 shrink-0 items-center justify-center bg-[#0a67c9] text-h4 font-bold text-white"
+              style={pick.logoColor ? `background:${pick.logoColor}` : undefined}
+            >
+              {pick.logo}
+            </p>
+            <div class="flex flex-1 flex-col">
+              <p class="text-lead font-bold text-brand-red">{pick.tagline}</p>
+              <p class="text-h3 font-bold text-black">{pick.name}</p>
+            </div>
+            <div class="flex w-full flex-col items-center gap-2 tablet:w-160">
+              <p class="text-small text-text">{pick.availability}</p>
+              <a
+                class="flex h-26 w-full items-center justify-center rounded-md bg-brand-red text-h4 font-bold text-white shadow-[3px_4px_0_#8a0019] hover:bg-[#c90027]"
+                href={pick.href}
+              >
+                {pick.buttonLabel}
+              </a>
+            </div>
+          </div>
+          <details class="group">
+            <summary class="flex list-none items-center gap-8 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+              <span class="flex items-center gap-2 text-small font-bold text-black uppercase">
+                {pick.expandLabel}
+                <ChevronDown class="size-10 group-open:rotate-180" />
+              </span>
+            </summary>
+            {pick.details && <p class="py-6 text-small text-text">{pick.details}</p>}
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</section>

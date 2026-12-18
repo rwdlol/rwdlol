@@ -1,0 +1,38 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  facts: { label: string; value: string }[];
+  tags: string[];
+}
+
+const { eyebrow, title, facts, tags } = Astro.props;
+---
+
+<section class="bg-paper px-16 py-24">
+  <div class="mx-auto flex w-full max-w-laptop flex-col gap-16 tablet:px-24">
+    <div class="flex flex-col gap-4">
+      <p class="text-small text-disabled">{eyebrow}</p>
+      <h2 class="max-w-200 text-h2 font-medium leading-tight text-black">{title}</h2>
+    </div>
+
+    <dl class="grid gap-12 mobile:grid-cols-2 laptop:grid-cols-4">
+      {
+        facts.map((fact) => (
+          <div class="flex flex-col gap-1">
+            <dt class="text-small text-disabled">{fact.label}</dt>
+            <dd class="text-small text-black">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <ul class="flex flex-wrap gap-3">
+      {
+        tags.map((tag) => (
+          <li class="rounded-sm bg-tag px-4 py-2 text-tiny text-text-hint">{tag}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

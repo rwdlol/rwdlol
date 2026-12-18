@@ -1,0 +1,62 @@
+---
+import { Check, Close } from "@rwdlol/icon";
+
+interface Props {
+  title: string;
+  /** The name of each plan, one for each column. */
+  plans: string[];
+  /** Which plan is highlighted. Counts from 0. */
+  highlight?: number;
+  rows: { label: string; values: boolean[] }[];
+  yesLabel: string;
+  noLabel: string;
+}
+
+const { title, plans, highlight, rows, yesLabel, noLabel } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <h2 class="text-center text-h2 font-medium text-headline">{title}</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full border-separate border-spacing-x-4 text-center text-small">
+        <thead>
+          <tr>
+            <td></td>
+            {
+              plans.map((plan, index) => (
+                <th
+                  scope="col"
+                  class:list={[
+                    "rounded-t-md px-8 py-6 font-bold text-headline",
+                    index === highlight ? "bg-[#aef0fa]" : "bg-muted",
+                  ]}
+                >
+                  {plan}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row" class="py-6 pe-8 text-start font-normal text-text">{row.label}</th>
+                {row.values.map((value, index) => (
+                  <td class:list={["py-6", index === highlight ? "bg-[#aef0fa]" : "bg-muted"]}>
+                    {value ? (
+                      <Check class="mx-auto size-10 text-black" aria-label={yesLabel} role="img" aria-hidden="false" />
+                    ) : (
+                      <Close class="mx-auto size-10 text-brand-red" aria-label={noLabel} role="img" aria-hidden="false" />
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

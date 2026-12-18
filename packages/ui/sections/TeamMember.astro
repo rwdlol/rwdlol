@@ -1,0 +1,35 @@
+---
+interface Props {
+  name: string;
+  text: string;
+  role: string;
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+const { name, text, role, imageSrc, imageAlt = "" } = Astro.props;
+---
+
+<section class="bg-cream px-16 py-40">
+  <div
+    class="mx-auto flex w-full max-w-laptop flex-col items-center gap-24 tablet:flex-row tablet:gap-40"
+  >
+    <div class="aspect-[260/366] w-130 shrink-0 overflow-hidden bg-[#d9692c]">
+      <slot name="image">
+        {
+          imageSrc ? (
+            <img class="size-full object-cover" src={imageSrc} alt={imageAlt} />
+          ) : (
+            <span class="block size-full bg-linear-to-b from-[#d9692c] to-[#f4e9df]" />
+          )
+        }
+      </slot>
+    </div>
+
+    <div class="flex flex-1 flex-col gap-12">
+      <h2 class="font-serif text-h1 text-[#1f1f1f]">{name}</h2>
+      <p class="max-w-200 text-lead leading-normal text-text">{text}</p>
+      <p class="mt-24 font-serif text-h4 text-text italic">{role}</p>
+    </div>
+  </div>
+</section>

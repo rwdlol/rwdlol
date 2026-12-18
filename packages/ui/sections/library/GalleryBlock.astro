@@ -1,0 +1,39 @@
+---
+interface Props {
+  /** "grid": equal squares. "mixed": pictures of different sizes. */
+  variant?: "grid" | "mixed";
+  title: string;
+  text: string;
+  /** One entry for each picture. Without "src" a grey box is shown. */
+  images: { alt: string; src?: string }[];
+}
+
+const { variant = "grid", title, text, images } = Astro.props;
+const shapes = ["aspect-square", "aspect-[3/4]", "aspect-[4/3]", "aspect-square", "aspect-[4/3]", "aspect-[3/4]"];
+---
+
+<section class="bg-white px-16 py-48">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-24">
+    <div class="mx-auto flex max-w-300 flex-col items-center gap-4 text-center">
+      <h2 class="text-h2 font-bold text-headline tablet:text-h1">{title}</h2>
+      <p class="text-lead text-text">{text}</p>
+    </div>
+    <ul class:list={["gap-6", variant === "grid" ? "grid grid-cols-2 tablet:grid-cols-3" : "columns-2 tablet:columns-3"]}>
+      {
+        images.map((image, index) => (
+          <li class:list={[variant === "mixed" && "mb-6 break-inside-avoid"]}>
+            {image.src ? (
+              <img class:list={["w-full object-cover", variant === "grid" ? "aspect-square" : shapes[index % shapes.length]]} src={image.src} alt={image.alt} />
+            ) : (
+              <span
+                class:list={["block w-full bg-muted", variant === "grid" ? "aspect-square" : shapes[index % shapes.length]]}
+                role="img"
+                aria-label={image.alt}
+              ></span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

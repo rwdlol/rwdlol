@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+  /** With a link the button becomes an <a>. */
+  href?: string;
+  variant?: "primary" | "secondary" | "dark";
+  disabled?: boolean;
+  type?: "button" | "submit";
+}
+
+const {
+  label,
+  href,
+  variant = "primary",
+  disabled = false,
+  type = "button",
+} = Astro.props;
+
+const base =
+  "inline-flex h-23 items-center whitespace-nowrap justify-center rounded-sm border px-10 text-base font-medium";
+const looks = {
+  dark: "border-black bg-black text-white hover:bg-dark-surface active:bg-dark focus-visible:outline-4 focus-visible:outline-offset-0 focus-visible:outline-focus-ring aria-disabled:border-disabled aria-disabled:bg-disabled",
+  primary:
+    "border-primary bg-primary text-white hover:border-primary-hover hover:bg-primary-hover active:border-primary-active active:bg-primary-active focus-visible:outline-4 focus-visible:outline-offset-0 focus-visible:outline-focus-ring aria-disabled:border-disabled aria-disabled:bg-disabled aria-disabled:text-white/70",
+  secondary:
+    "border-secondary-border bg-white text-primary-hover hover:border-secondary-hover hover:bg-primary-light active:border-primary-hover active:bg-secondary-active focus-visible:outline-4 focus-visible:outline-offset-0 focus-visible:outline-focus-ring aria-disabled:border-[#dcdcdc] aria-disabled:bg-disabled-light aria-disabled:text-disabled",
+};
+const classes = [base, looks[variant], disabled && "pointer-events-none"];
+---
+
+{
+  href && !disabled ? (
+    <a class:list={classes} href={href}>
+      {label}
+    </a>
+  ) : (
+    <button
+      class:list={classes}
+      type={type}
+      disabled={disabled}
+      aria-disabled={disabled}
+    >
+      {label}
+    </button>
+  )
+}

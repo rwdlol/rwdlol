@@ -1,0 +1,80 @@
+---
+interface Props {
+  lang?: string | undefined;
+  dir?: "ltr" | "rtl" | undefined;
+  title: string;
+  description?: string;
+  robots?: "noindex, nofollow" | "index, follow";
+  /** Text of the first link on the page. It jumps over the header. */
+  skipLinkLabel?: string | undefined;
+}
+
+const {
+  lang = "en",
+  dir = "ltr",
+  title,
+  description,
+  robots = "index, follow",
+  skipLinkLabel = "Skip to content",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} class="antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={robots} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+
+  <body id="top" tabindex="-1">
+    <slot name="body-start" />
+
+    <a
+      class="sr-only focus:not-sr-only focus:bg-primary focus:p-5 focus:text-white"
+      href="#content"
+    >
+      {skipLinkLabel}
+    </a>
+
+    <div class="page-top">
+      <slot name="header" />
+    </div>
+
+    <div id="page" class="min-h-dvh grid grid-cols-1 grid-rows-[1fr_auto_auto]">
+      <div class="all">
+        <div class="inner">
+          <div class="top">
+            <div class="container mx-auto">
+              <div class="field-top">
+                <slot name="hero" />
+              </div>
+            </div>
+          </div>
+
+          <main id="content" tabindex="-1" class="block">
+            <section class="container mx-auto">
+              <div class="field-main">
+                <slot />
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <slot name="scroll-to-top" />
+
+      <div id="field-footer">
+        <slot name="footer" />
+      </div>
+    </div>
+
+    <slot name="body-end" />
+  </body>
+</html>

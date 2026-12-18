@@ -1,0 +1,31 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../pages/BaseLayout.astro";
+import AppNav from "./parts/AppNav.astro";
+import ClockCard from "./parts/ClockCard.astro";
+import TaskList from "./parts/TaskList.astro";
+import FocusTimer from "./parts/FocusTimer.astro";
+
+interface Props {
+  title: string;
+  nav: ComponentProps<typeof AppNav>;
+  clocks: ComponentProps<typeof ClockCard>[];
+  tasks: ComponentProps<typeof TaskList>;
+  timer: ComponentProps<typeof FocusTimer>;
+}
+
+const { title, nav, clocks, tasks, timer } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="flex min-h-dvh flex-col gap-5 bg-white p-5">
+    <AppNav {...nav} />
+    <div class="flex flex-wrap gap-4 mt-px">
+      {clocks.map((clock) => <ClockCard {...clock} />)}
+    </div>
+    <div class="grid flex-1 gap-5 laptop:grid-cols-[480px_1fr]">
+      <TaskList {...tasks} />
+      <FocusTimer {...timer} />
+    </div>
+  </div>
+</BaseLayout>

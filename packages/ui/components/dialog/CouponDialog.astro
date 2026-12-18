@@ -1,0 +1,194 @@
+---
+import { Check, Close } from "@rwdlol/icon";
+
+interface Props {
+  tone?: "blue" | "purple" | "light" | "dark";
+  /** The round sticker in the top left corner, like "15%" and "OFF". */
+  badge?: { top: string; bottom: string };
+  /** Small line above the title, for example "Partner x Shop". */
+  partner?: string;
+  title: string;
+  text?: string;
+  /** A short list with check marks. */
+  checklist?: string[];
+  /** Small labels like "Verified". */
+  tags?: string[];
+  offerLabel: string;
+  /** Hours, minutes and seconds, for example ["23", "54", "06"]. */
+  countdown: [string, string, string];
+  /** Text of the main button. The code is hidden behind it. */
+  buttonLabel: string;
+  /** The last letters of the code that peek out behind the button. */
+  codeEnd?: string;
+  closeLabel: string;
+  /** The big name of the shop. It is shown on the left. */
+  brand: string;
+}
+
+const {
+  tone = "light",
+  badge,
+  partner,
+  title,
+  text,
+  checklist = [],
+  tags = [],
+  offerLabel,
+  countdown,
+  buttonLabel,
+  codeEnd = "745",
+  closeLabel,
+  brand,
+} = Astro.props;
+
+const tones = {
+  blue: {
+    box: "bg-linear-to-br from-[#0c478d] to-[#073872] text-white border-white/70",
+    button: "bg-white text-[#1a6ee6]",
+    time: "bg-white/10 text-white",
+    badge: "bg-[#5fbf63] text-white",
+  },
+  purple: {
+    box: "bg-[#2a1a5e] text-white border-[#7b5ce6]",
+    button: "bg-[#6f4fd6] text-white",
+    time: "bg-white/10 text-white",
+    badge: "bg-[#e0449f] text-white",
+  },
+  light: {
+    box: "bg-white text-black border-[#2f80ed]",
+    button: "bg-[#2f9bff] text-white",
+    time: "bg-muted text-black",
+    badge: "bg-[#ff7a1a] text-white",
+  },
+  dark: {
+    box: "bg-white text-black border-black",
+    button: "bg-[#0078d4] text-white",
+    time: "bg-muted text-black",
+    badge: "bg-[#ffb000] text-white",
+  },
+};
+const look = tones[tone];
+const notches = [12, 30, 48, 66, 84];
+---
+
+<div class="bg-black/60 p-12">
+  <dialog
+    open
+    aria-label={title}
+    class:list={[
+      "relative mx-auto flex w-full max-w-wide flex-col overflow-visible rounded-md border-2 border-dashed p-0",
+      "tablet:flex-row",
+      look.box,
+    ]}
+  >
+    {
+      notches.map((top) => (
+        <>
+          <span
+            class="absolute -left-6 hidden size-12 rounded-full bg-[#4a4a4d] tablet:block"
+            style={`top:${top}%`}
+            aria-hidden="true"
+          />
+          <span
+            class="absolute -right-6 hidden size-12 rounded-full bg-[#4a4a4d] tablet:block"
+            style={`top:${top}%`}
+            aria-hidden="true"
+          />
+        </>
+      ))
+    }
+
+    {
+      badge && (
+        <p
+          class:list={[
+            "absolute -top-12 -left-12 flex size-44 flex-col items-center justify-center rounded-full text-center font-bold leading-tight",
+            look.badge,
+          ]}
+        >
+          <span class="text-h3">{badge.top}</span>
+          <span class="text-small">{badge.bottom}</span>
+        </p>
+      )
+    }
+
+    <div class="flex flex-1 flex-col items-center justify-center gap-10 px-24 py-24">
+      <p class="text-title font-bold leading-tight">{brand}</p>
+      {
+        checklist.length === 0 && (
+          <p class:list={["flex gap-2 font-bold", look.time]} role="timer">
+            {countdown.map((part, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true">:</span>}
+                <span class="rounded-sm px-4 py-2 text-h3">
+                  {part}
+                  {["h", "m", "s"][index]}
+                </span>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+
+    <div class="flex flex-1 flex-col items-center gap-8 px-24 py-24 text-center">
+      {partner && <p class="text-small">{partner}</p>}
+      <h2 class="text-h2 font-bold leading-tight text-inherit">{title}</h2>
+      {text && <p class="text-base">{text}</p>}
+
+      {
+        checklist.length > 0 && (
+          <ul class="flex flex-col gap-4 text-start text-small">
+            {checklist.map((item) => (
+              <li class="flex gap-4">
+                <Check class="size-8 shrink-0 text-[#2f80ed]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        tags.length > 0 && (
+          <ul class="flex gap-4 text-tiny">
+            {tags.map((tag) => (
+              <li class="rounded-full bg-[#e6f4e6] px-6 py-1 text-success">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        checklist.length === 0 && (
+          <p class="text-h4 font-bold">🔥 {offerLabel}</p>
+        )
+      }
+      {
+        checklist.length > 0 && (
+          <p class="sr-only">{offerLabel}</p>
+        )
+      }
+
+      <p class="relative flex h-20 w-full max-w-160 items-center rounded-full border border-current/40 pe-6">
+        <span
+          class:list={[
+            "flex h-full flex-1 items-center justify-center rounded-s-full font-bold",
+            look.button,
+          ]}
+        >
+          {buttonLabel}
+        </span>
+        <span class="w-24 text-end font-bold">{codeEnd}</span>
+      </p>
+    </div>
+
+    <button
+      class="absolute top-6 right-6 rounded-full p-2 text-inherit hover:bg-black/10"
+      type="button"
+      aria-label={closeLabel}
+    >
+      <Close class="size-8" />
+    </button>
+  </dialog>
+</div>

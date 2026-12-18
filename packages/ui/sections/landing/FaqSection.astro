@@ -1,0 +1,22 @@
+---
+import FaqList from "../../components/FaqList.astro";
+
+interface Props {
+  title: string;
+  intro?: string;
+  items: { question: string; answer: string; open?: boolean }[];
+}
+
+const { title, intro, items } = Astro.props;
+---
+
+<section class="px-16 py-24">
+  <div class="mx-auto grid w-full max-w-desktop gap-16 tablet:grid-cols-[1fr_2fr]">
+    <div class="flex flex-col gap-4">
+      <h2 class="text-h2 font-medium text-headline">{title}</h2>
+      <span class="h-1 w-48 bg-border" aria-hidden="true"></span>
+      {intro && <p class="text-text-hint">{intro}</p>}
+    </div>
+    <FaqList items={items} />
+  </div>
+</section>

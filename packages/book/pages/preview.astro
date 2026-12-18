@@ -19,13 +19,22 @@ const { component } = Astro.props;
 const { Component, examples, name } = component;
 
 /* A page layout already is a whole page, so it needs nothing around it. */
-const isWholePage = component.group === "pages";
+const isWholePage =
+  component.group === "pages" ||
+  (component.group === "webapp" && component.folders.length === 0);
+/* Layouts with slots get demo content. The landing pages and web app screens are complete. */
+const isLayoutDemo = component.group === "pages" && !component.folders.includes("landing");
 
 /* These stretch from edge to edge, so they get no space around them. */
-const isEdgeToEdge = ["Header", "Hero", "Footer", "SideNav"].includes(name);
+const isEdgeToEdge =
+  component.group === "parts" ||
+  component.group === "sections" ||
+  component.group === "webapp";
 ---
 
-{isWholePage && (
+{isWholePage && !isLayoutDemo && <Component {...examples[0]} />}
+
+{isWholePage && isLayoutDemo && (
   <Component {...examples[0]}>
     <p slot="header" class="border-b border-border p-4">
       header slot
@@ -49,7 +58,7 @@ const isEdgeToEdge = ["Header", "Hero", "Footer", "SideNav"].includes(name);
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>{name} preview</title>
     </head>
-    <body class:list={["gap-4", !isEdgeToEdge && "p-6"]}>
+    <body class:list={["flex flex-col", !isEdgeToEdge && "gap-6 p-6"]}>
       {examples.length === 0 && (
         <p class="border border-warning bg-warning-light p-4">
           No example yet. Add values for {name} in packages/book/examples.ts.

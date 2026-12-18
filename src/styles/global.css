@@ -8,8 +8,6 @@
   /* Remove the Tailwind defaults. */
   --font-weight-*: initial;
   --tracking-*: initial;
-  --container-*: initial;
-  --spacing: initial;
   --radius-*: initial;
   --shadow-*: initial;
   --inset-shadow-*: initial;
@@ -22,7 +20,12 @@
   --animate-*: initial;
   --default-*: initial;
 
+  --spacing: 2px;
+
   --color-*: initial;
+  --color-white: white;
+  --color-black: black;
+  --color-background-gray: hsla(0, 0%, 90%);
   --color-background: #fefefe;
   --color-surface: #ffffff;
   --color-muted: #f5f5f7;
@@ -31,9 +34,9 @@
   --color-text: #333333;
   --color-foreground: #333333;
   --color-text-hint: #66666b;
-  --color-primary: #0061d9;
-  --color-primary-hover: #004ca8;
-  --color-primary-light: #eaf2fd;
+  --color-primary: #0161d9;
+  --color-primary-hover: #004fae;
+  --color-primary-light: #f2f5fa;
   --color-success: #107c10;
   --color-success-light: #edf7ed;
   --color-warning: #ff9500;
@@ -43,6 +46,7 @@
 
   --font-*: initial;
   --font-sans: system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   --text-*: initial;
   --text-base: 16rem;
@@ -58,18 +62,77 @@
   --breakpoint-laptop: 1024px;
   --breakpoint-desktop: 1280px;
   --breakpoint-wide: 1600px;
-  --breakpoint-ultra-wide: 1920px;
+
+  --container-*: initial;
+  --container-mobile: var(--breakpoint-mobile);
+  --container-tablet: var(--breakpoint-tablet);
+  --container-laptop: var(--breakpoint-laptop);
+  --container-desktop: var(--breakpoint-desktop);
+  --container-wide: var(--breakpoint-wide);
+
+  /* Added for the components made from need-to-create/. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-tiny: 12rem;
+  --text-small: 14rem;
+  --text-lead: 18rem;
+  --text-h4: 20rem;
+  --text-h3: 24rem;
+  --text-h2: 32rem;
+  --text-h1: 40rem;
+  --text-title: 56rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 0.08);
+  --shadow-raised: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  --color-primary-active: #004499;
+  --color-disabled: #a8a7ac;
+  --color-disabled-light: #f7f7f7;
+  --color-focus-ring: #98c0f1;
+  --color-muted-hover: #e7e6ec;
+  --color-muted-active: #d7d7df;
+  --color-dark: #1b1b1b;
+  --color-dark-surface: #2c2c2c;
+  --color-dark-border: #2c2c2c;
+  --color-dark-text: #919191;
+  --color-star: #ffb400;
+  --color-navy: #000091;
+  --color-sand: #f9f6f2;
+  --color-brand-red: #e8002d;
+  --color-beta: #e7e755;
+  --color-tag: #ebebeb;
+  --color-paper: #f8f8f8;
+  --color-page-gray: #f2f2f2;
+  --color-cream: #fcfbf9;
+  --color-night-surface: #313236;
+  --color-night: #18191d;
+  --color-alert-red: #e62e2e;
+  --color-footer: #18181b;
+  --color-secondary-active: #e6eff8;
+  --color-secondary-hover: #003da8;
+  --color-secondary-border: #abc5e6;
+  --color-mark: #0128ef;
+  --color-field-hover: #202020;
+  --color-field-border: #9c9ba0;
+  --color-focus-ring-field: #99a9f7;
 }
 
 @layer base {
   html {
     font-size: 6.25%;
-    scrollbar-gutter: stable;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply block font-sans text-base text-foreground bg-background leading-normal;
+    @apply block font-sans text-base text-foreground bg-background-gray leading-normal;
   }
 
   input,

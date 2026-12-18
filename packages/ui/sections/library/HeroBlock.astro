@@ -1,0 +1,43 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  /** "centered" text with the picture below, "split" text and picture side by side, "background" text on a dark picture. */
+  variant?: "centered" | "split" | "background";
+  tagline?: string;
+  title: string;
+  text: string;
+  buttons: { label: string; href: string; variant?: "primary" | "secondary" | "dark" }[];
+}
+
+const { variant = "centered", tagline, title, text, buttons } = Astro.props;
+const dark = variant === "background";
+---
+
+<section class:list={["px-16 py-48", dark ? "bg-dark text-white" : "bg-white"]}>
+  <div
+    class:list={[
+      "mx-auto flex w-full max-w-desktop gap-24",
+      variant === "split" ? "flex-col tablet:flex-row tablet:items-center" : "flex-col items-center text-center",
+    ]}
+  >
+    <div class:list={["flex flex-1 flex-col gap-8", variant === "split" ? "items-start" : "max-w-300 items-center"]}>
+      {tagline && <p class="text-small font-bold">{tagline}</p>}
+      <h1 class:list={["text-h1 font-bold leading-tight tablet:text-title", dark ? "text-white" : "text-headline"]}>{title}</h1>
+      <p class:list={["text-lead", dark ? "text-white/80" : "text-text"]}>{text}</p>
+      <div class="flex flex-wrap gap-4">
+        {buttons.map((button) => (
+          <ActionButton label={button.label} href={button.href} variant={button.variant ?? "dark"} />
+        ))}
+      </div>
+    </div>
+
+    {
+      !dark && (
+        <div class:list={["w-full overflow-hidden bg-muted", variant === "split" ? "aspect-[4/3] flex-1" : "aspect-[16/7] max-w-desktop"]}>
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>

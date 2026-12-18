@@ -1,0 +1,24 @@
+---
+import { Plus, Minus } from "@rwdlol/icon";
+
+interface Props {
+  items: { question: string; answer: string; open?: boolean }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="flex flex-col gap-4">
+  {
+    items.map((item) => (
+      <details class="group rounded-md bg-muted" open={item.open}>
+        <summary class="flex list-none items-center gap-6 px-10 py-8 text-base font-medium text-headline">
+          <Plus class="size-10 shrink-0 group-open:hidden" />
+          <Minus class="hidden size-10 shrink-0 group-open:block" />
+          {item.question}
+        </summary>
+        <p class="px-10 pb-8 ps-26 text-text-hint">{item.answer}</p>
+      </details>
+    ))
+  }
+</div>

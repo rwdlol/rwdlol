@@ -1,0 +1,27 @@
+---
+import ActionButton from "../../components/ui/ActionButton.astro";
+
+interface Props {
+  logo: string;
+  links: { label: string; href: string }[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { logo, links, ctaLabel, ctaHref } = Astro.props;
+---
+
+<header class="px-16 py-10">
+  <div class="mx-auto flex w-full max-w-desktop items-center justify-between gap-12">
+    <a class="flex items-center gap-4 text-h4 font-bold text-black" href="/">
+      <span class="size-12 rounded-full bg-black" aria-hidden="true"></span>
+      {logo}
+    </a>
+    <nav class="hidden tablet:block">
+      <ul class="flex gap-12 text-small text-black">
+        {links.map((link) => <li><a class="hover:underline" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <ActionButton label={ctaLabel} href={ctaHref} variant="dark" />
+  </div>
+</header>

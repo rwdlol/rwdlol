@@ -1,0 +1,43 @@
+---
+interface Props {
+  logo: string;
+  text?: string;
+  columns: { title: string; links: { label: string; href: string }[] }[];
+  copyright: string;
+  legalLinks?: { label: string; href: string }[];
+}
+
+const { logo, text, columns, copyright, legalLinks = [] } = Astro.props;
+---
+
+<footer class="px-16 py-24">
+  <div class="mx-auto flex w-full max-w-desktop flex-col gap-16">
+    <div class="flex flex-col gap-16 laptop:flex-row laptop:justify-between">
+      <div class="flex max-w-160 flex-col gap-4">
+        <p class="flex items-center gap-4 text-h4 font-bold text-black">
+          <span class="size-12 rounded-full bg-black" aria-hidden="true"></span>
+          {logo}
+        </p>
+        {text && <p class="text-small text-text-hint">{text}</p>}
+      </div>
+      <div class="flex flex-wrap gap-24">
+        {
+          columns.map((column) => (
+            <nav aria-label={column.title} class="flex flex-col gap-6">
+              <p class="text-base font-medium text-black">{column.title}</p>
+              <ul class="flex flex-col gap-4 text-small text-text-hint">
+                {column.links.map((link) => <li><a class="hover:underline" href={link.href}>{link.label}</a></li>)}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-10 text-small text-text">
+      <p>{copyright}</p>
+      <ul class="flex gap-10">
+        {legalLinks.map((link) => <li><a class="hover:underline" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
